@@ -8,5 +8,5 @@ Scribe: Henry Lee\
 Time Manager: John Long
 
 ## Claude Use:
-Commit: Merge origin/main: keep sorted GUI asset folders (on Nov 15)
+Commit: Merge origin/main: keep sorted GUI asset folders (on Nov 15)\
 Prompt: "why is there a merge conflict" -> (asked to fix merge by renaming/removing files to solve merge conflict) -> "yes" -> (fixed merge)
