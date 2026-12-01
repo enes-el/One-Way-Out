@@ -1,0 +1,121 @@
+[
+  {
+    "number": 1,
+    "question": "(10 x 10) + 23",
+    "answer": 123,
+    "wronganswer1": 123,
+    "wronganswer2": 123
+  },
+  {
+    "number": 2,
+    "question": "2 * (7 * 6)",
+    "answer": 84,
+    "wronganswer1": 82,
+    "wronganswer2": 96
+  },
+  {
+    "number": 3,
+    "question": "(20 x 5) / 2",
+    "answer": 50,
+    "wronganswer1": 25,
+    "wronganswer2": 100
+  },
+  {
+    "number": 4,
+    "question": "13 + (12 * 4)",
+    "answer": 61,
+    "wronganswer1": 100,
+    "wronganswer2": 59
+  },
+  {
+    "number": 5,
+    "question": "(75 / 3) / 5",
+    "answer": 5,
+    "wronganswer1": 25,
+    "wronganswer2": 15
+  },
+  {
+    "number": 6,
+    "question": "100 - (11 * 9)",
+    "answer": 1,
+    "wronganswer1": 11,
+    "wronganswer2": 9
+  },
+  {
+    "number": 7,
+    "question": "3 * 4 * 5",
+    "answer": 60,
+    "wronganswer1": 50,
+    "wronganswer2": 45
+  },
+  {
+    "number": 8,
+    "question": "100 / 5 / 5",
+    "answer": 4,
+    "wronganswer1": 5,
+    "wronganswer2": 25
+  },
+  {
+    "number": 9,
+    "question": "12 * 12 + 12",
+    "answer": 156,
+    "wronganswer1": 288,
+    "wronganswer2": 144
+  },
+  {
+    "number": 10,
+    "question": "2 * 2 * 2 * 2 * 2",
+    "answer": 32,
+    "wronganswer1": 16,
+    "wronganswer2": 64
+  },
+  {
+    "number": 11,
+    "question": "((50 / 2) - 1) / (2 x 6)",
+    "answer": 2,
+    "wronganswer1": 3,
+    "wronganswer2": 4
+  },
+  {
+    "number": 12,
+    "question": "48 / 6 - 8",
+    "answer": 0,
+    "wronganswer1": 1,
+    "wronganswer2": 8
+  },
+  {
+    "number": 13,
+    "question": "(15 + 35 + 25 * 2)",
+    "answer": 100,
+    "wronganswer1": 150,
+    "wronganswer2": 75
+  },
+  {
+    "number": 14,
+    "question": "8 * (3 * 3)",
+    "answer": 72,
+    "wronganswer1": 63,
+    "wronganswer2": 81
+  },
+  {
+    "number": 15,
+    "question": "((200 - 50) - 50) - 50",
+    "answer": 50,
+    "wronganswer1": 100,
+    "wronganswer2": 0
+  },
+  {
+    "number": 16,
+    "question": "(45 * 2) / 90",
+    "answer": 1,
+    "wronganswer1": 2,
+    "wronganswer2": 90
+  },
+  {
+    "number": 17,
+    "question": "18 * 2 / 6",
+    "answer": 6,
+    "wronganswer1": 3,
+    "wronganswer2": 12
+  }
+]
