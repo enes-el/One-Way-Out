@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cda5s1t3xgch1"]
+
+[ext_resource type="Texture2D" uid="uid://b08r8weq80m36" path="res://assets/rooms/kitchen.png" id="1_pxs4p"]
+
+[node name="Kitchen" type="Node2D" unique_id=1412427314]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1476683242]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2048224916]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_pxs4p")
+expand_mode = 1
+
+[node name="Interactables" type="CanvasGroup" parent="." unique_id=1110376101]
+
+[node name="PuzzleButton3" type="TextureButton" parent="Interactables" unique_id=1982010872]
+anchors_preset = -1
+anchor_left = 0.917
+anchor_top = 0.39
+anchor_right = 0.934
+anchor_bottom = 0.401
+offset_left = 935.0
+offset_top = 335.0
+offset_right = 991.0
+offset_bottom = 378.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PuzzleButton2" type="TextureButton" parent="Interactables" unique_id=142783976]
+anchors_preset = -1
+anchor_left = 0.917
+anchor_top = 0.39
+anchor_right = 0.934
+anchor_bottom = 0.401
+offset_left = 166.0
+offset_top = 332.0
+offset_right = 368.41602
+offset_bottom = 466.872
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PuzzleButton1" type="TextureButton" parent="Interactables" unique_id=1375051556]
+anchors_preset = -1
+anchor_left = 0.917
+anchor_top = 0.39
+anchor_right = 0.934
+anchor_bottom = 0.401
+offset_left = 719.0
+offset_top = 215.0
+offset_right = 775.0
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DoorButton" type="TextureButton" parent="Interactables" unique_id=1671838368]
+offset_left = 427.0
+offset_top = 103.0
+offset_right = 612.0
+offset_bottom = 336.0
+focus_mode = 0
