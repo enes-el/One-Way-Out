@@ -9,7 +9,7 @@
 [node name="PlayingRoom" type="Node2D" unique_id=108586801]
 script = ExtResource("1_k8diy")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1176327358]
+[node name="RoomSlot" type="Node2D" parent="." unique_id=1176327358]
 
 [node name="GUI" type="CanvasLayer" parent="." unique_id=1208567987]
 

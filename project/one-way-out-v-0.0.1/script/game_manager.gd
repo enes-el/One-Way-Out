@@ -42,7 +42,7 @@ func reset_game() -> void:
 	basementCompleted = false
 
 func change_difficulty(new_difficulty: int) -> void:
-	difficulty = new_difficulty
+	difficulty = new_difficulty as difficultyLevel
 
 func pause_game() -> void:
 	get_tree().paused = true

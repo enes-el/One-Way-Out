@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cooale4fd0x84"]
+
+[node name="PuzzleGui" type="Node2D" unique_id=1899003383]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=191873189]
