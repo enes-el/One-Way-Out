@@ -38,8 +38,8 @@ func RestartGame() -> void:
 	incorrectAnswers = 0
 	maxAlert = 3
 	timeRemaining = 60.0
-	requiredAnswerKeys = 4
-	basementCompleted = false
+	requiredExamSheets = 4
+	hasKey = false
 
 func change_difficulty(new_difficulty: int) -> void:
 	difficulty = new_difficulty as difficultyLevel
