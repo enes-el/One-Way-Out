@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bjc0dntmakd31"]
+
+[ext_resource type="Script" uid="uid://bpmof0x8h7css" path="res://script/game_manager.gd" id="1_k8diy"]
+[ext_resource type="PackedScene" uid="uid://3svfqr57ear0" path="res://timer_gui.tscn" id="4_0kwvb"]
+[ext_resource type="PackedScene" uid="uid://b7mmooc74bmxo" path="res://objective.tscn" id="4_e0lj4"]
+[ext_resource type="PackedScene" uid="uid://73l7j8qcmfse" path="res://alert_gui.tscn" id="5_e0lj4"]
+[ext_resource type="PackedScene" uid="uid://cgb7x4mk6oi04" path="res://item_gui.tscn" id="5_q02uk"]
+
+[node name="PlayingRoom" type="Node2D" unique_id=108586801]
+script = ExtResource("1_k8diy")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1176327358]
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1208567987]
+
+[node name="AlertMeter" parent="GUI" unique_id=1275931659 instance=ExtResource("5_e0lj4")]
+position = Vector2(38.00006, 58)
+scale = Vector2(0.049999997, 0.049999997)
+
+[node name="Objective" parent="GUI" unique_id=1537056183 instance=ExtResource("4_e0lj4")]
+position = Vector2(546, 98)
+
+[node name="TimerGui" parent="GUI" unique_id=937701646 instance=ExtResource("4_0kwvb")]
+position = Vector2(784, 33)
+
+[node name="ItemGui" parent="GUI" unique_id=474182516 instance=ExtResource("5_q02uk")]
+position = Vector2(1073, 77.00001)
+scale = Vector2(0.06, 0.06)

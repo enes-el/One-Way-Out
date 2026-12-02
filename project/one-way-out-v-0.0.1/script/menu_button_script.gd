@@ -9,7 +9,7 @@ func _ready() -> void:
 
 # Uses signals from start button to change to basement/tutorial scene.
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://basement_room.tscn")
+	get_tree().change_scene_to_file("res://playing_room.tscn")
 
 # Uses signals from setting button to change to setting scene.
 func _on_settings_pressed() -> void:

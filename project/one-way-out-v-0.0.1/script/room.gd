@@ -1,16 +1,34 @@
+class_name Room
 extends Node2D
 
-var room_name: String
-var room_type: String
-var reqPuzzle: String
-var isCompleted: bool = false
+enum RoomType {
+	NONE,
+	BASEMENT,
+	PUZZLEROOM,
+	HALLWAY
+}
+
+# variables
+var room_name: String = ""
+var roomType: RoomType
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+# constructor
+func _init(name: String, type: RoomType) -> void:
+	room_name = name
+	roomType = type
 
+# getters
+func get_room_name() -> String:
+	return room_name
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func get_room_type() -> RoomType:
+	return roomType
+
+func bind_buttons() -> void:
+	for button in get_tree().get_nodes_in_group("menu_buttons"):
+		button.pressed.connect(_on_any_button_pressed.bind(button))
+
+func _on_any_button_pressed(button: BaseButton) -> void:
+	var level = button.get_meta("level", 1)   # 1 is the fallback if the meta is missing
+	print("Loading level ", level)

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://3svfqr57ear0"]
+
+[node name="TimerGui" type="Node2D" unique_id=937701646]
+
+[node name="Label" type="Label" parent="." unique_id=818047250]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Timer: 99"
+
+[node name="Timer" type="Timer" parent="Label" unique_id=1168112877]
