@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://ch3bc36yot5wv"]
-
-[ext_resource type="Texture2D" uid="uid://dsu1p15oym50o" path="res://assets/gui/key_ui/basement_key.png" id="5_vie2r"]
-
-[node name="Key" type="Sprite2D" unique_id=1764503751]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("5_vie2r")
-centered = false
