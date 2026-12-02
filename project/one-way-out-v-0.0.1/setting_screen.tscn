@@ -38,6 +38,10 @@ offset_top = 280.0
 offset_right = 678.0
 offset_bottom = 448.0
 
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=83064024]
+layout_mode = 2
+text = "Difficulty"
+
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=361333873]
 layout_mode = 2
 
@@ -47,7 +51,7 @@ text = "Volume: DOESN'T WORK"
 
 [node name="Volumn" type="Label" parent="CanvasLayer/VBoxContainer/HBoxContainer/Volumn" unique_id=1642114575]
 layout_mode = 0
-text = "Volume: DOESN'T WORK"
+text = "Volume:"
 
 [node name="VSlider" type="VSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=1857818744]
 layout_mode = 2
