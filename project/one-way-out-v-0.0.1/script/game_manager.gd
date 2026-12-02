@@ -6,11 +6,11 @@ extends Node
 @onready var timer_gui: CanvasLayer = $PlayingRoom/GUI/TimerGUI
 
 var difficulty: difficultyLevel = difficultyLevel.EASY
-var incorrect_answers: int = 0
-var maxAlertLevel: int = 3
+var incorrectAnswers: int = 0
+var maxAlert: int = 3
 var timeRemaining: float = 60.0
-var requiredAnswerKeys: int = 4
-var basementCompleted: bool = false
+var requiredExamSheets: int = 4
+var basementComplete: bool = false
 
 enum GameState {
 	PLAYING,
@@ -31,23 +31,23 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_pressed("pause"):
 		print("Pause button pressed")
-		pause_game()
+		PauseGame()
 
-func reset_game() -> void:
+func RestartGame() -> void:
 	difficulty = difficultyLevel.EASY
-	incorrect_answers = 0
-	maxAlertLevel = 3
+	incorrectAnswers = 0
+	maxAlert = 3
 	timeRemaining = 60.0
-	requiredAnswerKeys = 4
-	basementCompleted = false
+	requiredExamSheets = 4
+	basementComplete = false
 
 func change_difficulty(new_difficulty: int) -> void:
 	difficulty = new_difficulty as difficultyLevel
 
-func pause_game() -> void:
+func PauseGame() -> void:
 	get_tree().paused = true
 
-func resume_game() -> void:
+func ResumeGame() -> void:
 	get_tree().paused = false
 
 
