@@ -1,4 +1,13 @@
-.import/
+# Godot 4+ editor cache / temp files
 .godot/
-/android/
+.import/
+
+# Godot 3
+*.import.tmp
 *.tmp
+*.translation
+export.cfg
+export_credentials.cfg
+.mono/
+data_*/
+mono_crash.*.json
