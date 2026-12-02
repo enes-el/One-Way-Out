@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://bjc0dntmakd31"]
 
 [ext_resource type="Script" uid="uid://bpmof0x8h7css" path="res://script/game_manager.gd" id="1_k8diy"]
-[ext_resource type="Texture2D" uid="uid://mnexoke03vpd" path="res://assets/gui/objective_ui/objective_find_key.png" id="2_xh1pg"]
-[ext_resource type="Texture2D" uid="uid://crqlrfvewjexe" path="res://assets/gui/objective_ui/objective_escape_basement.png" id="3_6jtmm"]
-[ext_resource type="Texture2D" uid="uid://dsu1p15oym50o" path="res://assets/gui/key_ui/basement_key.png" id="4_6jtmm"]
+[ext_resource type="PackedScene" uid="uid://3svfqr57ear0" path="res://timer_gui.tscn" id="4_0kwvb"]
+[ext_resource type="PackedScene" uid="uid://b7mmooc74bmxo" path="res://objective.tscn" id="4_e0lj4"]
+[ext_resource type="PackedScene" uid="uid://73l7j8qcmfse" path="res://alert_gui.tscn" id="5_e0lj4"]
+[ext_resource type="PackedScene" uid="uid://cgb7x4mk6oi04" path="res://item_gui.tscn" id="5_q02uk"]
 
 [node name="PlayingRoom" type="Node2D" unique_id=108586801]
 script = ExtResource("1_k8diy")
@@ -12,27 +13,16 @@ script = ExtResource("1_k8diy")
 
 [node name="GUI" type="CanvasLayer" parent="." unique_id=1208567987]
 
-[node name="ObjectiveGUIKey" type="TextureRect" parent="GUI" unique_id=738603399]
-visible = false
-offset_left = 434.0
-offset_top = -11.0
-offset_right = 695.0
-offset_bottom = 211.0
-mouse_filter = 2
-texture = ExtResource("2_xh1pg")
-expand_mode = 1
+[node name="AlertMeter" parent="GUI" unique_id=1275931659 instance=ExtResource("5_e0lj4")]
+position = Vector2(38.00006, 58)
+scale = Vector2(0.049999997, 0.049999997)
 
-[node name="ObjectiveGUIEscape" type="TextureRect" parent="GUI" unique_id=1230484204]
-offset_left = 433.0
-offset_top = -13.0
-offset_right = 694.0
-offset_bottom = 209.0
-mouse_filter = 2
-texture = ExtResource("3_6jtmm")
-expand_mode = 1
+[node name="Objective" parent="GUI" unique_id=1537056183 instance=ExtResource("4_e0lj4")]
+position = Vector2(546, 98)
 
-[node name="Key" type="Sprite2D" parent="GUI" unique_id=1117317365]
-position = Vector2(1048, -1.9999995)
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("4_6jtmm")
-centered = false
+[node name="TimerGui" parent="GUI" unique_id=937701646 instance=ExtResource("4_0kwvb")]
+position = Vector2(784, 33)
+
+[node name="ItemGui" parent="GUI" unique_id=474182516 instance=ExtResource("5_q02uk")]
+position = Vector2(1073, 77.00001)
+scale = Vector2(0.06, 0.06)
