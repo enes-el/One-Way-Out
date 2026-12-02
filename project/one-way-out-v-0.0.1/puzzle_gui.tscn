@@ -3,3 +3,9 @@
 [node name="PuzzleGui" type="Node2D" unique_id=1899003383]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=191873189]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1299038545]
+offset_left = 127.43494
+offset_top = 228.41693
+offset_right = 167.43494
+offset_bottom = 268.41693
