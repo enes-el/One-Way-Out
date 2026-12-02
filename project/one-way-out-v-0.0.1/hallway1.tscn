@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://ch3bc36yot5wv"]
 
 [ext_resource type="Texture2D" uid="uid://dhwi6x4lv40mh" path="res://assets/rooms/hallway.png" id="1_xtikg"]
-[ext_resource type="Texture2D" uid="uid://dsu1p15oym50o" path="res://assets/gui/key_ui/basement_key.png" id="5_vie2r"]
 
 [node name="Hallway1" type="Node2D" unique_id=797418171]
 
@@ -15,17 +14,3 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_xtikg")
 expand_mode = 1
-
-[node name="Items" type="Control" parent="CanvasLayer" unique_id=188422911]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 1096.0
-offset_top = 42.0
-offset_right = 1136.0
-offset_bottom = 82.0
-
-[node name="Key" type="Sprite2D" parent="CanvasLayer/Items" unique_id=860496384]
-position = Vector2(-61.999985, -30.999996)
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("5_vie2r")
-centered = false

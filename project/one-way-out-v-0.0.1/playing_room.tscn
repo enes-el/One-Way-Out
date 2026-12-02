@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bjc0dntmakd31"]
+
+[ext_resource type="Script" uid="uid://bpmof0x8h7css" path="res://script/game_manager.gd" id="1_k8diy"]
+[ext_resource type="Texture2D" uid="uid://mnexoke03vpd" path="res://assets/gui/objective_ui/objective_find_key.png" id="2_xh1pg"]
+[ext_resource type="Texture2D" uid="uid://crqlrfvewjexe" path="res://assets/gui/objective_ui/objective_escape_basement.png" id="3_6jtmm"]
+[ext_resource type="Texture2D" uid="uid://dsu1p15oym50o" path="res://assets/gui/key_ui/basement_key.png" id="4_6jtmm"]
+
+[node name="PlayingRoom" type="Node2D" unique_id=108586801]
+script = ExtResource("1_k8diy")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1176327358]
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1208567987]
+
+[node name="ObjectiveGUIKey" type="TextureRect" parent="GUI" unique_id=738603399]
+visible = false
+offset_left = 434.0
+offset_top = -11.0
+offset_right = 695.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = ExtResource("2_xh1pg")
+expand_mode = 1
+
+[node name="ObjectiveGUIEscape" type="TextureRect" parent="GUI" unique_id=1230484204]
+offset_left = 433.0
+offset_top = -13.0
+offset_right = 694.0
+offset_bottom = 209.0
+mouse_filter = 2
+texture = ExtResource("3_6jtmm")
+expand_mode = 1
+
+[node name="Key" type="Sprite2D" parent="GUI" unique_id=1117317365]
+position = Vector2(1048, -1.9999995)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("4_6jtmm")
+centered = false

@@ -17,6 +17,10 @@ boot_splash/bg_color=Color(0.5148968, 0.51258695, 0.4309351, 0)
 boot_splash/image="uid://dgbtsa13mbmqx"
 config/icon="uid://dgbtsa13mbmqx"
 
+[autoload]
+
+GameManager="*uid://bpmof0x8h7css"
+
 [display]
 
 window/stretch/mode="canvas_items"

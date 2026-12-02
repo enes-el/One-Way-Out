@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://oaegmd33yp3x"]
 
+[ext_resource type="Script" uid="uid://by35buxyjwe87" path="res://bathroom.gd" id="1_0ykx7"]
 [ext_resource type="Texture2D" uid="uid://dmo85juke5wnc" path="res://assets/rooms/bathroom.png" id="1_fed4x"]
 
 [node name="Bathroom" type="Node2D" unique_id=1827431820]
+script = ExtResource("1_0ykx7")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1867805949]
 
@@ -14,3 +16,51 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_fed4x")
 expand_mode = 1
+
+[node name="Interactables" type="CanvasGroup" parent="CanvasLayer" unique_id=449206046]
+
+[node name="PuzzleButton3" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=1570666062]
+anchors_preset = -1
+anchor_left = 0.917
+anchor_top = 0.39
+anchor_right = 0.934
+anchor_bottom = 0.401
+offset_left = 935.0
+offset_top = 335.0
+offset_right = 991.0
+offset_bottom = 378.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PuzzleButton2" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=2011465964]
+anchors_preset = -1
+anchor_left = 0.917
+anchor_top = 0.39
+anchor_right = 0.934
+anchor_bottom = 0.401
+offset_left = 166.0
+offset_top = 332.0
+offset_right = 368.41602
+offset_bottom = 466.872
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PuzzleButton1" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=609207047]
+anchors_preset = -1
+anchor_left = 0.917
+anchor_top = 0.39
+anchor_right = 0.934
+anchor_bottom = 0.401
+offset_left = 719.0
+offset_top = 215.0
+offset_right = 775.0
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DoorButton" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=1419718428]
+offset_left = 427.0
+offset_top = 103.0
+offset_right = 612.0
+offset_bottom = 336.0
+focus_mode = 0
