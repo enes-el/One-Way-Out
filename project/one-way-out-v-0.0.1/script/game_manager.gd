@@ -10,7 +10,7 @@ var incorrect_answers: int = 0
 var maxAlertLevel: int = 3
 var timeRemaining: float = 60.0
 var requiredAnswerKeys: int = 4
-var basementCompleted: bool = false
+var hasKey: bool = false
 
 enum GameState {
 	PLAYING,
@@ -39,7 +39,7 @@ func reset_game() -> void:
 	maxAlertLevel = 3
 	timeRemaining = 60.0
 	requiredAnswerKeys = 4
-	basementCompleted = false
+	hasKey = false
 
 func change_difficulty(new_difficulty: int) -> void:
 	difficulty = new_difficulty as difficultyLevel

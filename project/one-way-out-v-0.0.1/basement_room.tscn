@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://drl25a7jjsa2d"]
+
+[ext_resource type="Texture2D" uid="uid://cjbs5gxosgm7d" path="res://assets/rooms/basement.png" id="1_b3lfv"]
+[ext_resource type="Script" uid="uid://bpmof0x8h7css" path="res://script/game_manager.gd" id="1_hk2va"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1s85s"]
+
+[node name="game" type="Node2D" unique_id=156071691]
+material = SubResource("CanvasItemMaterial_1s85s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1512073466]
+script = ExtResource("1_hk2va")
+
+[node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=811804298]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_b3lfv")
+expand_mode = 1
+
+[node name="Interactables" type="Control" parent="CanvasLayer" unique_id=290167141]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoxButton" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=958925649]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.917
+anchor_top = 0.39
+anchor_right = 0.934
+anchor_bottom = 0.401
+offset_left = -28.0
+offset_top = -21.5
+offset_right = 28.0
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DoorButton" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=2077450046]
+layout_mode = 0
+offset_right = 245.0
+offset_bottom = 186.0
+focus_mode = 0
+
+[connection signal="pressed" from="CanvasLayer/Interactables/BoxButton" to="CanvasLayer" method="_on_box_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Interactables/DoorButton" to="CanvasLayer" method="_on_door_button_pressed"]
