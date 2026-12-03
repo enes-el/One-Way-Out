@@ -4,7 +4,7 @@ extends Node
 enum difficultyLevel {
 	EASY = 1,
 	MEDIUM = 2,
-	HARD = 3
+	HARD = 4
 }
 
 var difficulty: difficultyLevel = difficultyLevel.EASY
@@ -17,7 +17,6 @@ var hasKey: bool = false
 func _process(delta: float) -> void:
 	if Input.is_action_pressed("pause"):
 		print("Pause button pressed")
-		PauseGame()
 
 func RestartGame() -> void:
 	difficulty = difficultyLevel.EASY

@@ -1,12 +1,12 @@
 extends Node
 
 @onready var alert_meter = $GUI/AlertMeter
-@onready var objective_gui   = $GUI/Objective
-@onready var timer_gui   = $GUI/TimerGui
-@onready var item_gui    = $GUI/ItemGui
+@onready var objective_gui = $GUI/Objective
+@onready var timer_gui = $GUI/TimerGui
+@onready var item_gui = $GUI/ItemGui
 @onready var room_slot: Node2D = $RoomSlot
 
-@export_file("*.tscn") var starting_room: String
+@export_file("*.tscn") var starting_room: String = "res://roomscenes/basement_room.tscn"
 
 var current_room: Node2D = null
 var current_objective: String = ""
@@ -17,8 +17,7 @@ func _ready() -> void:
 	timer_gui.hide()
 	item_gui.hide()
 	objective_gui.get_node("AnimatedSprite2D").play("basement_obj")
-	current_room = Room.new("Basement", 2)
-	room_slot.add_child(current_room)
+	change_room(starting_room)
 	print("Playing Room ready")
 
 func change_room(path: String) -> void:
@@ -29,7 +28,11 @@ func change_room(path: String) -> void:
 		current_room.queue_free()
 
 	# Add the new one
-	current_room = load(path).instantiate()
+	var scene := load(path) as PackedScene
+	if scene == null:
+		push_error("change_room: could not load scene at '%s'" % path)
+		return
+	current_room = scene.instantiate()
 	room_slot.add_child(current_room)
 
 	# Connect every interactable inside it, however deeply nested
