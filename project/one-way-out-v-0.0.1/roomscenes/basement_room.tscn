@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c0jks56cggi38"]
 
+[ext_resource type="Script" uid="uid://8jvq0l0t7yqq" path="res://script/interactables.gd" id="2_0qkcj"]
 [ext_resource type="Texture2D" uid="uid://cjbs5gxosgm7d" path="res://assets/rooms/basement.png" id="2_kkav4"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1s85s"]
@@ -40,12 +41,16 @@ offset_right = 28.0
 offset_bottom = 21.5
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_0qkcj")
 
 [node name="DoorButton" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=2077450046]
 layout_mode = 0
 offset_right = 245.0
 offset_bottom = 186.0
 focus_mode = 0
+script = ExtResource("2_0qkcj")
+interactType = 0
+isEnabled = false
 
 [connection signal="pressed" from="CanvasLayer/Interactables/BoxButton" to="CanvasLayer" method="_on_box_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Interactables/DoorButton" to="CanvasLayer" method="_on_door_button_pressed"]

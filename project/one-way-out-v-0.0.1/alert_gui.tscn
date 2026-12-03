@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://73l7j8qcmfse"]
 
 [ext_resource type="Texture2D" uid="uid://dmuxgs80e3uky" path="res://assets/gui/meter_ui/meter_empty.png" id="1_j8hx6"]
+[ext_resource type="Script" uid="uid://bl124445mfun1" path="res://script/alert_gui.gd" id="1_mnqad"]
 [ext_resource type="Texture2D" uid="uid://c00a3utgxnc0a" path="res://assets/gui/meter_ui/meter_full.png" id="2_mq8bn"]
 [ext_resource type="Texture2D" uid="uid://gr01ub514edw" path="res://assets/gui/meter_ui/meter_half.png" id="3_b80qb"]
 [ext_resource type="Texture2D" uid="uid://i5n3dl31w5v6" path="res://assets/gui/meter_ui/meter_nearly_full.png" id="4_4js1q"]
@@ -24,12 +25,14 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_mq8bn")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
 "speed": 5.0
 }]
 
 [node name="AlertMeter" type="Node2D" unique_id=1275931659]
+modulate = Color(1, 1, 1, 0.6)
+script = ExtResource("1_mnqad")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1191369272]
 position = Vector2(5.000061, -3.999878)

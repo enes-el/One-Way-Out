@@ -1,10 +1,41 @@
 [gd_scene format=3 uid="uid://3svfqr57ear0"]
 
+[ext_resource type="Script" uid="uid://c8jap6voaehst" path="res://script/timer_gui.gd" id="1_7op04"]
+[ext_resource type="FontFile" uid="uid://bk0pnxdyw23nm" path="res://assets/fonts/PatrickHand-Regular.ttf" id="1_oq022"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oq022"]
+bg_color = Color(0.14509805, 0.14509805, 0.14509805, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_64pkr"]
+font = ExtResource("1_oq022")
+font_size = 36
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [node name="TimerGui" type="Node2D" unique_id=937701646]
+script = ExtResource("1_7op04")
+
+[node name="Background" type="Panel" parent="." unique_id=902016314]
+offset_right = 150.0
+offset_bottom = 60.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_oq022")
 
 [node name="Label" type="Label" parent="." unique_id=818047250]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Timer: 99"
+offset_right = 150.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 22
+text = "05:00"
+label_settings = SubResource("LabelSettings_64pkr")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Timer" type="Timer" parent="Label" unique_id=1168112877]

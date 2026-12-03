@@ -53,10 +53,12 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 			button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 		flash_feedback(Color(0.4, 1.0, 0.4))
+		puzzle.puzzle_solved.emit()
 
 	else:
 		print("Incorrect answer!")
 		flash_feedback(Color(1.0, 0.3, 0.3))
+		GameManager.register_incorrect_answer()
 
 
 func flash_feedback(color: Color) -> void:

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ch3bc36yot5wv"]
 
 [ext_resource type="Texture2D" uid="uid://dhwi6x4lv40mh" path="res://assets/rooms/hallway.png" id="1_xtikg"]
+[ext_resource type="Script" uid="uid://8jvq0l0t7yqq" path="res://script/interactables.gd" id="2_8wcct"]
 
 [node name="Hallway1" type="Node2D" unique_id=797418171]
 
@@ -14,3 +15,39 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_xtikg")
 expand_mode = 1
+
+[node name="Interactables" type="Control" parent="CanvasLayer" unique_id=1409173304]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LeftDoor" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=622218723]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 146.0
+offset_right = 303.0
+offset_bottom = 511.0
+script = ExtResource("2_8wcct")
+interactType = 0
+destination_room = "uid://cda5s1t3xgch1"
+
+[node name="RightDoor" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=983827772]
+layout_mode = 0
+offset_left = 805.0
+offset_top = 136.0
+offset_right = 1135.0
+offset_bottom = 552.0
+script = ExtResource("2_8wcct")
+interactType = 0
+destination_room = "uid://oaegmd33yp3x"
+
+[node name="HallwayButton" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=1978652021]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 10.0
+offset_right = 760.0
+offset_bottom = 380.0
+script = ExtResource("2_8wcct")
+interactType = 2
+destination_room = "uid://cosyn1gv6sqke"

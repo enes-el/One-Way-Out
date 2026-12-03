@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://oaegmd33yp3x"]
 
-[ext_resource type="Script" uid="uid://by35buxyjwe87" path="res://bathroom.gd" id="1_0ykx7"]
+[ext_resource type="Script" uid="uid://cjayepfu6uq54" path="res://script/bathroom.gd" id="1_0ykx7"]
 [ext_resource type="Texture2D" uid="uid://dmo85juke5wnc" path="res://assets/rooms/bathroom.png" id="1_fed4x"]
+[ext_resource type="Script" uid="uid://8jvq0l0t7yqq" path="res://script/interactables.gd" id="3_qqeky"]
 
 [node name="Bathroom" type="Node2D" unique_id=1827431820]
 script = ExtResource("1_0ykx7")
@@ -64,3 +65,6 @@ offset_top = 103.0
 offset_right = 612.0
 offset_bottom = 336.0
 focus_mode = 0
+script = ExtResource("3_qqeky")
+interactType = 0
+destination_room = "uid://ch3bc36yot5wv"
