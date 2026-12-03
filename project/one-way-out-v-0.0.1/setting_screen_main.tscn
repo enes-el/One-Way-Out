@@ -15,6 +15,8 @@ script = ExtResource("1_56ue7")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -12.0
+offset_right = -12.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.3764706, 0.9607843, 0.49803922, 1)
@@ -47,12 +49,15 @@ grow_vertical = 2
 scale = Vector2(1.25, 1.25)
 size_flags_horizontal = 3
 
-[node name="HFlowContainer" type="HFlowContainer" parent="CanvasLayer/VBoxContainer" unique_id=1821828268]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1364250450]
 layout_mode = 2
 
-[node name="Volumn" type="Label" parent="CanvasLayer/VBoxContainer/HFlowContainer" unique_id=1661321549]
+[node name="Volumn" type="Label" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=1661321549]
 layout_mode = 2
 text = "Volume: "
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=1891414173]
+layout_mode = 2
 
 [node name="CheckButton" type="CheckButton" parent="CanvasLayer/VBoxContainer" unique_id=913926851]
 layout_mode = 2
@@ -61,12 +66,6 @@ text = "Fullscreen:"
 [node name="BackButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=578385096]
 layout_mode = 2
 text = "Back"
-
-[node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=1891414173]
-offset_left = 456.0
-offset_top = 296.0
-offset_right = 782.0
-offset_bottom = 312.0
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/BackButton" to="CanvasLayer" method="_on_back_button_pressed"]
 [connection signal="property_list_changed" from="CanvasLayer/VBoxContainer/BackButton" to="CanvasLayer" method="_on_back_button_property_list_changed"]
