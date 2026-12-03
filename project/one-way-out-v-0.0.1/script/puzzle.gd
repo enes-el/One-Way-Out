@@ -10,6 +10,7 @@ var answer: int = 0
 var questions: Array = []
 
 @onready var question_box: TextureRect = $QuestionBox
+@onready var drop_zone = $QuestionBox/DropZone
 
 @onready var answer_buttons: Array[Control] = [
 	$AnswerButton1,
@@ -51,6 +52,8 @@ func generate_puzzle(rng: int) -> void:
 			answer = int(entry["answer"])
 			isSolved = false
 
+			drop_zone.reset_drop_zone()
+
 			question_box.texture = load(
 				"res://assets/gui/question-boxes/" + entry["texture"]
 			)
@@ -76,12 +79,18 @@ func generate_puzzle(rng: int) -> void:
 			choices.shuffle()
 
 			for i in range(answer_buttons.size()):
-				var sprite: AnimatedSprite2D = answer_buttons[i].get_node("AnimatedSprite2D")
+				var button = answer_buttons[i]
+				var sprite: AnimatedSprite2D = button.get_node("AnimatedSprite2D")
+
+				button.show()
+				button.mouse_filter = Control.MOUSE_FILTER_STOP
+
+				sprite.show()
 				sprite.stop()
 				sprite.animation = choices[i]["animation"]
 				sprite.frame = choices[i]["frame"]
 
-				answer_buttons[i].answer_value = choices[i]["answer"]
+				button.answer_value = choices[i]["answer"]
 
 			return
 
@@ -94,3 +103,14 @@ func check_answer(question: int, answer: int) -> bool:
 		return true
 
 	return false
+
+
+# Temporary keyboard shortcuts for testing
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if not get_viewport().gui_is_dragging():
+			if event.keycode == KEY_R:
+				generate_puzzle(1)
+
+			if event.keycode == KEY_N:
+				generate_puzzle(get_rng())

@@ -5,6 +5,7 @@ extends Control
 @onready var question_box: TextureRect = get_parent()
 
 var feedback_tween: Tween
+var placed_answer: TextureRect
 
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
@@ -13,6 +14,7 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 		and data is Dictionary
 		and data.has("answer")
 		and data.has("texture")
+		and data.has("preview_size")
 		and data.has("source")
 	)
 
@@ -23,7 +25,7 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	if puzzle.check_answer(puzzle.question, selected_answer):
 		print("Correct answer!")
 
-		var placed_answer = TextureRect.new()
+		placed_answer = TextureRect.new()
 		placed_answer.texture = data["texture"]
 		placed_answer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		placed_answer.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -55,3 +57,14 @@ func flash_feedback(color: Color) -> void:
 	feedback_tween.tween_property(
 		question_box, "self_modulate", Color.WHITE, 0.5
 	)
+
+
+func reset_drop_zone() -> void:
+	if is_instance_valid(placed_answer):
+		placed_answer.queue_free()
+		placed_answer = null
+
+	if feedback_tween and feedback_tween.is_running():
+		feedback_tween.kill()
+
+	question_box.self_modulate = Color.WHITE

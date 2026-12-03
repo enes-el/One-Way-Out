@@ -112,8 +112,8 @@
   {
 	"number": 11,
 	"texture": "question_10.png",
-	"question": "((50 / 2) - 1) / (2 * 6)",
-	"answer": 2,
+	"question": "((50 / 2) - 1) - (2 * 6)",
+	"answer": 12,
 	"wronganswer1": 22,
 	"wronganswer2": 24,
 	"correct_frame": 9,
@@ -134,8 +134,8 @@
   {
 	"number": 13,
 	"texture": "question_12.png",
-	"question": "(15 + 35 + 25 * 2)",
-	"answer": 100,
+	"question": "(15 + 35 + 25 + 2)",
+	"answer": 77,
 	"wronganswer1": 104,
 	"wronganswer2": 68,
 	"correct_frame": 11,
