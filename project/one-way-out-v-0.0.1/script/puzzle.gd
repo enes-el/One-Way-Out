@@ -2,6 +2,8 @@
 class_name Puzzle
 extends Control
 
+signal puzzle_solved
+
 var isSolved: bool = false
 var rng: int = 0
 var question: int = 0
