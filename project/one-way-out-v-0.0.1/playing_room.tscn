@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bjc0dntmakd31"]
 
-[ext_resource type="Script" uid="uid://bpmof0x8h7css" path="res://script/game_manager.gd" id="1_k8diy"]
+[ext_resource type="Script" uid="uid://dup6vfhkochia" path="res://script/playing_room.gd" id="1_e0lj4"]
 [ext_resource type="PackedScene" uid="uid://3svfqr57ear0" path="res://timer_gui.tscn" id="4_0kwvb"]
 [ext_resource type="PackedScene" uid="uid://b7mmooc74bmxo" path="res://objective.tscn" id="4_e0lj4"]
 [ext_resource type="PackedScene" uid="uid://73l7j8qcmfse" path="res://alert_gui.tscn" id="5_e0lj4"]
 [ext_resource type="PackedScene" uid="uid://cgb7x4mk6oi04" path="res://item_gui.tscn" id="5_q02uk"]
 
 [node name="PlayingRoom" type="Node2D" unique_id=108586801]
-script = ExtResource("1_k8diy")
+script = ExtResource("1_e0lj4")
 
 [node name="RoomSlot" type="Node2D" parent="." unique_id=1176327358]
 

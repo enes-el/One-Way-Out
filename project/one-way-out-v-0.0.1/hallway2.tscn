@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bp014kr1joa01"]
+
+[ext_resource type="Texture2D" uid="uid://62b22i87a7op" path="res://assets/rooms/hallway_exit.png" id="1_f6yn4"]
+
+[node name="Hallway2" type="Node2D" unique_id=1969795101]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1610391248]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1016003728]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_f6yn4")
+expand_mode = 1

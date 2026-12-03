@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bud4lfa0c62bq"]
 
 [ext_resource type="Texture2D" uid="uid://dugoyy1fe1fsd" path="res://assets/logo/owo_logo_horizontal.png" id="1_v6p8y"]
-[ext_resource type="Script" uid="uid://cgoenky2fygr0" path="res://script/menu_button_script.gd" id="2_sa3yf"]
+[ext_resource type="Script" uid="uid://5u5n1jskd0ee" path="res://script/main_menu.gd" id="2_ak2if"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1s85s"]
 
@@ -37,19 +37,40 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -107.0
-offset_top = 2.5
+offset_top = -15.0
 offset_right = 111.0
-offset_bottom = 103.5
+offset_bottom = 121.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
-script = ExtResource("2_sa3yf")
+script = ExtResource("2_ak2if")
 
 [node name="Start" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=295414381]
 layout_mode = 2
 action_mode = 0
 text = "Start
 "
+
+[node name="Difficulty" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=112745989]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelDifficulty" type="Button" parent="CanvasLayer/VBoxContainer/Difficulty" unique_id=237473633]
+layout_mode = 2
+text = "Difficulty:"
+
+[node name="DifficultyOption" type="OptionButton" parent="CanvasLayer/VBoxContainer/Difficulty" unique_id=974069770]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+selected = 0
+item_count = 3
+popup/item_0/text = " Easy"
+popup/item_0/id = 1
+popup/item_1/text = "Medium"
+popup/item_1/id = 2
+popup/item_2/text = "Hard"
+popup/item_2/id = 4
 
 [node name="Settings" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=260218245]
 layout_mode = 2

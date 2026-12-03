@@ -14,9 +14,9 @@ var roomType: RoomType
 
 
 # constructor
-func _init(name: String, type: RoomType) -> void:
-	room_name = name
-	roomType = type
+func _init(rname: String, rtype: RoomType) -> void:
+	room_name = rname
+	roomType = rtype
 
 # getters
 func get_room_name() -> String:

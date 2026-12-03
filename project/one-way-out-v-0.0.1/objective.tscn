@@ -78,4 +78,4 @@ animations = [{
 position = Vector2(4.7683716e-07, -1)
 scale = Vector2(0.10144043, 0.10144043)
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"basement_exit_obj"
+animation = &"basement_obj"
