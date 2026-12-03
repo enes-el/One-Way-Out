@@ -4,6 +4,7 @@ extends Control
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var is_dragging: bool = false
+var answer_value: int = 0
 
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
@@ -28,8 +29,12 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	sprite.hide()
 
 	return {
-		"animation": sprite.animation,
-		"frame": sprite.frame
+	"animation": sprite.animation,
+	"frame": sprite.frame,
+	"answer": answer_value,
+	"texture": texture,
+	"preview_size": preview.size,
+	"source": self
 	}
 
 

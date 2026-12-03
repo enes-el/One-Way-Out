@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cooale4fd0x84"]
 
 [ext_resource type="Texture2D" uid="uid://ckdhffgl0lm24" path="res://assets/gui/question-boxes/basement_question.png" id="1_h0xps"]
+[ext_resource type="Script" uid="uid://bu8htvg7bgg4r" path="res://script/puzzle.gd" id="1_o7y6d"]
+[ext_resource type="Script" uid="uid://fiwf5bc7wbep" path="res://script/drop_zone.gd" id="2_g7m8e"]
 [ext_resource type="PackedScene" uid="uid://drosv4030fy2l" path="res://answer_button.tscn" id="2_wipuf"]
 
 [node name="PuzzleGui" type="Node2D" unique_id=1899003383]
@@ -12,6 +14,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_o7y6d")
 
 [node name="QuestionBox" type="TextureRect" parent="CanvasLayer/PuzzleContainer" unique_id=1299038545]
 layout_mode = 0
@@ -28,6 +31,7 @@ offset_left = 108.0
 offset_top = 220.0
 offset_right = 478.0
 offset_bottom = 400.0
+script = ExtResource("2_g7m8e")
 
 [node name="AnswerButton1" parent="CanvasLayer/PuzzleContainer" unique_id=804140944 instance=ExtResource("2_wipuf")]
 layout_mode = 0
