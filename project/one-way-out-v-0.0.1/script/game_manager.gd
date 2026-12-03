@@ -9,7 +9,7 @@ enum difficultyLevel {
 
 var difficulty: difficultyLevel = difficultyLevel.EASY
 var incorrectAnswers: int = 0
-var maxAlert: int = 3
+var incorrectMax: int = 3
 var timeRemaining: int = 60
 var requiredExamSheets: int = 4
 var hasKey: bool = false
@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 func RestartGame() -> void:
 	difficulty = difficultyLevel.EASY
 	incorrectAnswers = 0
-	maxAlert = 3
+	incorrectMax = 3
 	timeRemaining = 60
 	requiredExamSheets = 4
 	hasKey = false

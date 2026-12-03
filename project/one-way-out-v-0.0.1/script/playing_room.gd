@@ -1,23 +1,24 @@
 extends Node
 
 @onready var alert_meter = $GUI/AlertMeter
-@onready var objective   = $GUI/Objective
+@onready var objective_gui   = $GUI/Objective
 @onready var timer_gui   = $GUI/TimerGui
 @onready var item_gui    = $GUI/ItemGui
 @onready var room_slot: Node2D = $RoomSlot
-@onready var basement_room: Node2D = $roomscenes/basement_room
+@onready var basement_room: Node2D = $
 
 @export_file("*.tscn") var starting_room: String
 
 var current_room: Node2D = null
+var current_objective: String = ""
 
 # Setting up game state when player first enters
 func _ready() -> void:
 	alert_meter.hide()
 	timer_gui.hide()
 	item_gui.hide()
-	objective.get_node("AnimatedSprite2D").play("basement_obj")
-	current_room = Room.new("Basement", Room.RoomType.PUZZLEROOM)
+	objective_gui.get_node("AnimatedSprite2D").play("basement_obj")
+	current_room = Room.new("Basement", 2)
 	room_slot.add_child(current_room)
 	print("Playing Room ready")
 

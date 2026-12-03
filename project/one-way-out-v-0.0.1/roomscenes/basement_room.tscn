@@ -5,7 +5,7 @@
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1s85s"]
 
-[node name="game" type="Node2D" unique_id=156071691]
+[node name="basement" type="Node2D" unique_id=156071691]
 material = SubResource("CanvasItemMaterial_1s85s")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1512073466]
