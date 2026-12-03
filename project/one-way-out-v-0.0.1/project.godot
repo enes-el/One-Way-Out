@@ -20,6 +20,7 @@ config/icon="uid://dgbtsa13mbmqx"
 [autoload]
 
 GameManager="*uid://bpmof0x8h7css"
+GameSettings="*uid://c6q6qgqj23xgj"
 
 [display]
 
