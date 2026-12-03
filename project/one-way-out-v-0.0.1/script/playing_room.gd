@@ -5,7 +5,6 @@ extends Node
 @onready var timer_gui   = $GUI/TimerGui
 @onready var item_gui    = $GUI/ItemGui
 @onready var room_slot: Node2D = $RoomSlot
-@onready var basement_room: Node2D = $
 
 @export_file("*.tscn") var starting_room: String
 
