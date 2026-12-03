@@ -1,11 +1,51 @@
 [gd_scene format=3 uid="uid://cooale4fd0x84"]
 
+[ext_resource type="Texture2D" uid="uid://ckdhffgl0lm24" path="res://assets/gui/question-boxes/basement_question.png" id="1_h0xps"]
+[ext_resource type="PackedScene" uid="uid://drosv4030fy2l" path="res://answer_button.tscn" id="2_wipuf"]
+
 [node name="PuzzleGui" type="Node2D" unique_id=1899003383]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=191873189]
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1299038545]
-offset_left = 127.43494
-offset_top = 228.41693
-offset_right = 167.43494
-offset_bottom = 268.41693
+[node name="PuzzleContainer" type="Control" parent="CanvasLayer" unique_id=1342226411]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="QuestionBox" type="TextureRect" parent="CanvasLayer/PuzzleContainer" unique_id=1299038545]
+layout_mode = 0
+offset_left = 276.0
+offset_right = 876.0
+offset_bottom = 512.0
+texture = ExtResource("1_h0xps")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DropZone" type="Control" parent="CanvasLayer/PuzzleContainer/QuestionBox" unique_id=263050618]
+anchors_preset = 0
+offset_left = 108.0
+offset_top = 220.0
+offset_right = 478.0
+offset_bottom = 400.0
+
+[node name="AnswerButton1" parent="CanvasLayer/PuzzleContainer" unique_id=804140944 instance=ExtResource("2_wipuf")]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 475.0
+offset_right = 476.0
+offset_bottom = 625.0
+
+[node name="AnswerButton2" parent="CanvasLayer/PuzzleContainer" unique_id=835666698 instance=ExtResource("2_wipuf")]
+layout_mode = 0
+offset_left = 486.0
+offset_top = 475.0
+offset_right = 666.0
+offset_bottom = 625.0
+
+[node name="AnswerButton3" parent="CanvasLayer/PuzzleContainer" unique_id=2054703829 instance=ExtResource("2_wipuf")]
+layout_mode = 0
+offset_left = 676.0
+offset_top = 475.0
+offset_right = 856.0
+offset_bottom = 625.0

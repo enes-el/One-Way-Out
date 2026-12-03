@@ -1,121 +1,189 @@
 [
   {
 	"number": 1,
-	"question": "(10 x 10) + 23",
+	"texture": "basement_question.png",
+	"question": "(10 * 10) + 23",
 	"answer": 123,
-	"wronganswer1": 123,
-	"wronganswer2": 123
+	"wronganswer1": 22,
+	"wronganswer2": 12,
+	"correct_frame": 0,
+	"wrong_frame1": 0,
+	"wrong_frame2": 0
   },
   {
 	"number": 2,
+	"texture": "question_2.png",
 	"question": "2 * (7 * 6)",
 	"answer": 84,
-	"wronganswer1": 82,
-	"wronganswer2": 96
+	"wronganswer1": 81,
+	"wronganswer2": 73,
+	"correct_frame": 14,
+	"wrong_frame1": 7,
+	"wrong_frame2": 10
   },
   {
 	"number": 3,
-	"question": "(20 x 5) / 2",
+	"texture": "question_1.png",
+	"question": "(20 * 5) / 2",
 	"answer": 50,
-	"wronganswer1": 25,
-	"wronganswer2": 100
+	"wronganswer1": 75,
+	"wronganswer2": 25,
+	"correct_frame": 2,
+	"wrong_frame1": 1,
+	"wrong_frame2": 4
   },
   {
 	"number": 4,
+	"texture": "question_3.png",
 	"question": "13 + (12 * 4)",
 	"answer": 61,
-	"wronganswer1": 100,
-	"wronganswer2": 59
+	"wronganswer1": 69,
+	"wronganswer2": 51,
+	"correct_frame": 3,
+	"wrong_frame1": 3,
+	"wrong_frame2": 3
   },
   {
 	"number": 5,
+	"texture": "question_4.png",
 	"question": "(75 / 3) / 5",
 	"answer": 5,
-	"wronganswer1": 25,
-	"wronganswer2": 15
+	"wronganswer1": 22,
+	"wronganswer2": 17,
+	"correct_frame": 15,
+	"wrong_frame1": 0,
+	"wrong_frame2": 6
   },
   {
 	"number": 6,
+	"texture": "question_5.png",
 	"question": "100 - (11 * 9)",
 	"answer": 1,
-	"wronganswer1": 11,
-	"wronganswer2": 9
+	"wronganswer1": 34,
+	"wronganswer2": 12,
+	"correct_frame": 4,
+	"wrong_frame1": 4,
+	"wrong_frame2": 0
   },
   {
 	"number": 7,
+	"texture": "question_6.png",
 	"question": "3 * 4 * 5",
 	"answer": 60,
-	"wronganswer1": 50,
-	"wronganswer2": 45
+	"wronganswer1": 67,
+	"wronganswer2": 45,
+	"correct_frame": 5,
+	"wrong_frame1": 2,
+	"wrong_frame2": 9
   },
   {
 	"number": 8,
+	"texture": "question_7.png",
 	"question": "100 / 5 / 5",
 	"answer": 4,
-	"wronganswer1": 5,
-	"wronganswer2": 25
+	"wronganswer1": 22,
+	"wronganswer2": 23,
+	"correct_frame": 6,
+	"wrong_frame1": 0,
+	"wrong_frame2": 5
   },
   {
 	"number": 9,
+	"texture": "question_8.png",
 	"question": "12 * 12 + 12",
 	"answer": 156,
-	"wronganswer1": 288,
-	"wronganswer2": 144
+	"wronganswer1": 129,
+	"wronganswer2": 66,
+	"correct_frame": 7,
+	"wrong_frame1": 9,
+	"wrong_frame2": 13
   },
   {
 	"number": 10,
+	"texture": "question_9.png",
 	"question": "2 * 2 * 2 * 2 * 2",
 	"answer": 32,
-	"wronganswer1": 16,
-	"wronganswer2": 64
+	"wronganswer1": 34,
+	"wronganswer2": 36,
+	"correct_frame": 8,
+	"wrong_frame1": 4,
+	"wrong_frame2": 12
   },
   {
 	"number": 11,
-	"question": "((50 / 2) - 1) / (2 x 6)",
+	"texture": "question_10.png",
+	"question": "((50 / 2) - 1) / (2 * 6)",
 	"answer": 2,
-	"wronganswer1": 3,
-	"wronganswer2": 4
+	"wronganswer1": 22,
+	"wronganswer2": 24,
+	"correct_frame": 9,
+	"wrong_frame1": 0,
+	"wrong_frame2": 14
   },
   {
 	"number": 12,
+	"texture": "question_11.png",
 	"question": "48 / 6 - 8",
 	"answer": 0,
-	"wronganswer1": 1,
-	"wronganswer2": 8
+	"wronganswer1": 34,
+	"wronganswer2": 12,
+	"correct_frame": 10,
+	"wrong_frame1": 4,
+	"wrong_frame2": 0
   },
   {
 	"number": 13,
+	"texture": "question_12.png",
 	"question": "(15 + 35 + 25 * 2)",
 	"answer": 100,
-	"wronganswer1": 150,
-	"wronganswer2": 75
+	"wronganswer1": 104,
+	"wronganswer2": 68,
+	"correct_frame": 11,
+	"wrong_frame1": 11,
+	"wrong_frame2": 11
   },
   {
 	"number": 14,
+	"texture": "question_13.png",
 	"question": "8 * (3 * 3)",
 	"answer": 72,
-	"wronganswer1": 63,
-	"wronganswer2": 81
+	"wronganswer1": 81,
+	"wronganswer2": 66,
+	"correct_frame": 12,
+	"wrong_frame1": 7,
+	"wrong_frame2": 13
   },
   {
 	"number": 15,
+	"texture": "question_16.png",
 	"question": "((200 - 50) - 50) - 50",
 	"answer": 50,
-	"wronganswer1": 100,
-	"wronganswer2": 0
+	"wronganswer1": 42,
+	"wronganswer2": 58,
+	"correct_frame": 2,
+	"wrong_frame1": 5,
+	"wrong_frame2": 8
   },
   {
 	"number": 16,
+	"texture": "question_14.png",
 	"question": "(45 * 2) / 90",
 	"answer": 1,
-	"wronganswer1": 2,
-	"wronganswer2": 90
+	"wronganswer1": 22,
+	"wronganswer2": 17,
+	"correct_frame": 4,
+	"wrong_frame1": 0,
+	"wrong_frame2": 6
   },
   {
 	"number": 17,
+	"texture": "question_15.png",
 	"question": "18 * 2 / 6",
 	"answer": 6,
-	"wronganswer1": 3,
-	"wronganswer2": 12
+	"wronganswer1": 34,
+	"wronganswer2": 12,
+	"correct_frame": 13,
+	"wrong_frame1": 4,
+	"wrong_frame2": 0
   }
 ]
