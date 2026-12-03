@@ -10,7 +10,7 @@ enum difficultyLevel {
 var difficulty: difficultyLevel = difficultyLevel.EASY
 var incorrectAnswers: int = 0
 var incorrectMax: int = 3
-var timeRemaining: int = 60
+var timeRemaining: int = 300
 var requiredExamSheets: int = 4
 var hasKey: bool = false
 
