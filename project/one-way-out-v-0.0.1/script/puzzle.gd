@@ -43,11 +43,49 @@ func get_rng() -> int:
 	return randi_range(2, 17)
 
 
+# Create a randomized pool of incorrect answers
+func get_wrong_choices(correct_answer: int) -> Array[Dictionary]:
+	var pool: Array[Dictionary] = []
+	var used_answers: Array[int] = [correct_answer]
+
+	for entry in questions:
+		var wrong_choices = [
+			{
+				"animation": "incorrect_answers_1",
+				"frame": int(entry["wrong_frame1"]),
+				"answer": int(entry["wronganswer1"])
+			},
+			{
+				"animation": "incorrect_answers_2",
+				"frame": int(entry["wrong_frame2"]),
+				"answer": int(entry["wronganswer2"])
+			}
+		]
+
+		for choice in wrong_choices:
+			var value: int = choice["answer"]
+
+			# Exclude the correct answer and duplicate values
+			if value not in used_answers:
+				pool.append(choice)
+				used_answers.append(value)
+
+	pool.shuffle()
+	return pool
+
+
 func generate_puzzle(rng: int) -> void:
 	self.rng = rng
 
 	for entry in questions:
 		if int(entry["number"]) == rng:
+
+			var wrong_choices = get_wrong_choices(int(entry["answer"]))
+
+			if wrong_choices.size() < 2:
+				push_error("Not enough unique incorrect answers")
+				return
+
 			question = int(entry["number"])
 			answer = int(entry["answer"])
 			isSolved = false
@@ -58,22 +96,15 @@ func generate_puzzle(rng: int) -> void:
 				"res://assets/gui/question-boxes/" + entry["texture"]
 			)
 
+			# One correct answer and two randomized incorrect answers
 			var choices = [
 				{
 					"animation": "correct_answers",
 					"frame": int(entry["correct_frame"]),
-					"answer": int(entry["answer"])
+					"answer": answer
 				},
-				{
-					"animation": "incorrect_answers_1",
-					"frame": int(entry["wrong_frame1"]),
-					"answer": int(entry["wronganswer1"])
-				},
-				{
-					"animation": "incorrect_answers_2",
-					"frame": int(entry["wrong_frame2"]),
-					"answer": int(entry["wronganswer2"])
-				}
+				wrong_choices[0],
+				wrong_choices[1]
 			]
 
 			choices.shuffle()
@@ -91,8 +122,6 @@ func generate_puzzle(rng: int) -> void:
 				sprite.frame = choices[i]["frame"]
 
 				button.answer_value = choices[i]["answer"]
-
-				# Center and resize the answer artwork
 				button.align_answer()
 
 			return
