@@ -15,8 +15,8 @@ script = ExtResource("1_e0lj4")
 [node name="GUI" type="CanvasLayer" parent="." unique_id=1208567987]
 
 [node name="AlertMeter" parent="GUI" unique_id=1275931659 instance=ExtResource("5_e0lj4")]
-position = Vector2(70, 320)
-scale = Vector2(0.049999997, 0.049999997)
+position = Vector2(80, 510)
+scale = Vector2(0.14, 0.14)
 
 [node name="Objective" parent="GUI" unique_id=1537056183 instance=ExtResource("4_e0lj4")]
 position = Vector2(546, 98)
