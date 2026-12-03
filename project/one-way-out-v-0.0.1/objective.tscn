@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b7mmooc74bmxo"]
 
 [ext_resource type="Texture2D" uid="uid://crqlrfvewjexe" path="res://assets/gui/objective_ui/objective_escape_basement.png" id="2_1g20j"]
+[ext_resource type="Texture2D" uid="uid://blqw17m3ihvad" path="res://assets/gui/objective_ui/objective_escape.png" id="3_ai1ls"]
 [ext_resource type="Texture2D" uid="uid://ct6wxjh1b7shq" path="res://assets/gui/objective_ui/objective_find_exam0.png" id="3_e1v5a"]
 [ext_resource type="Texture2D" uid="uid://ub4shi27b5eg" path="res://assets/gui/objective_ui/objective_find_exam1.png" id="4_7fsvj"]
 [ext_resource type="Texture2D" uid="uid://ct7akwri5a2a2" path="res://assets/gui/objective_ui/objective_find_exam2.png" id="5_bkxdy"]
@@ -24,6 +25,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"basement_obj",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ai1ls")
+}],
+"loop": 1,
+"name": &"escape_obj",
 "speed": 5.0
 }, {
 "frames": [{
@@ -65,11 +74,6 @@ animations = [{
 "loop": 1,
 "name": &"exam_4_obj",
 "speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"new_animation_8",
-"speed": 5.0
 }]
 
 [node name="Objective" type="Node2D" unique_id=1537056183]
@@ -78,4 +82,4 @@ animations = [{
 position = Vector2(4.7683716e-07, -1)
 scale = Vector2(0.10144043, 0.10144043)
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"basement_obj"
+animation = &"basement_exit_obj"
