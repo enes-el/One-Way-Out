@@ -10,12 +10,18 @@ extends Node
 @onready var puzzle_layer: CanvasLayer = $PuzzleGui/CanvasLayer
 @onready var puzzle: Puzzle = $PuzzleGui/CanvasLayer/PuzzleContainer
 
+@onready var fade_rect: ColorRect = $TransitionLayer/FadeRect
+
 @export_file("*.tscn") var starting_room: String = "res://roomscenes/basement_room.tscn"
 
 var current_room: Node2D = null
 var current_objective: String = ""
 
 var active_interactable: Interactables = null
+var is_transitioning: bool = false
+
+const FADE_OUT_DURATION: float = 0.5
+const FADE_IN_DURATION: float = 0.5
 
 
 func _ready() -> void:
@@ -26,6 +32,9 @@ func _ready() -> void:
 	puzzle_layer.layer = 10
 	puzzle_layer.hide()
 
+	fade_rect.modulate.a = 0.0
+	fade_rect.hide()
+
 	puzzle.puzzle_solved.connect(_on_puzzle_solved)
 
 	objective_gui.get_node("AnimatedSprite2D").play("basement_obj")
@@ -35,12 +44,12 @@ func _ready() -> void:
 	print("Playing Room ready")
 
 
-func change_room(path: String) -> void:
+func change_room(path: String) -> bool:
 	var scene := load(path) as PackedScene
 
 	if scene == null:
 		push_error("change_room: could not load scene at '%s'" % path)
-		return
+		return false
 
 	if current_room:
 		room_slot.remove_child(current_room)
@@ -49,13 +58,51 @@ func change_room(path: String) -> void:
 	current_room = scene.instantiate()
 	room_slot.add_child(current_room)
 
+	# Connect all interactables in the current room
 	for node in current_room.find_children("*", "", true, false):
 		if node is Interactables:
 			node.interacted.connect(_on_interacted)
 
+	return true
+
+
+func transition_to_room(path: String, leaving_basement: bool = false) -> void:
+	if is_transitioning:
+		return
+
+	is_transitioning = true
+
+	fade_rect.modulate.a = 0.0
+	fade_rect.show()
+
+	# Fade to black
+	var fade_out = create_tween()
+	fade_out.tween_property(
+		fade_rect, "modulate:a", 1.0, FADE_OUT_DURATION
+	)
+
+	await fade_out.finished
+
+	# Change rooms while the screen is black
+	var room_loaded: bool = change_room(path)
+
+	if room_loaded and leaving_basement:
+		finish_basement()
+
+	# Fade back in
+	var fade_in = create_tween()
+	fade_in.tween_property(
+		fade_rect, "modulate:a", 0.0, FADE_IN_DURATION
+	)
+
+	await fade_in.finished
+
+	fade_rect.hide()
+	is_transitioning = false
+
 
 func _on_interacted(interactable: Interactables) -> void:
-	if puzzle_layer.visible:
+	if puzzle_layer.visible or is_transitioning:
 		return
 
 	match interactable.interactType:
@@ -65,8 +112,15 @@ func _on_interacted(interactable: Interactables) -> void:
 				open_puzzle(1)
 
 		Interactables.InteractType.DOOR:
-			if is_in_basement() and GameManager.hasKey:
-				exit_basement()
+			if is_in_basement():
+				if GameManager.hasKey:
+					exit_basement()
+			elif not interactable.destination_room.is_empty():
+				transition_to_room(interactable.destination_room)
+
+		Interactables.InteractType.HALLWAY:
+			if not interactable.destination_room.is_empty():
+				transition_to_room(interactable.destination_room)
 
 
 func is_in_basement() -> bool:
@@ -123,12 +177,12 @@ func close_puzzle() -> void:
 
 
 func exit_basement() -> void:
-	change_room("res://roomscenes/hallway1.tscn")
+	transition_to_room(
+		"res://roomscenes/hallway1.tscn", true
+	)
 
-	# Ensure the hallway loaded successfully
-	if current_room.scene_file_path != "res://roomscenes/hallway1.tscn":
-		return
 
+func finish_basement() -> void:
 	# Consume the basement key
 	GameManager.hasKey = false
 	item_gui.hide()
@@ -136,7 +190,9 @@ func exit_basement() -> void:
 	# Update the objective
 	objective_gui.get_node("AnimatedSprite2D").play("exam_0_obj")
 
-	# Reveal the timer and alert meter
+	# Start the countdown and alertness tracking
+	GameManager.start_alert_tracking()
+
 	timer_gui.show()
 	timer_gui.start_countdown()
 	alert_meter.show()

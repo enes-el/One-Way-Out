@@ -29,3 +29,15 @@ position = Vector2(1073, 77.00001)
 scale = Vector2(0.06, 0.06)
 
 [node name="PuzzleGui" parent="." unique_id=1899003383 instance=ExtResource("6_0kwvb")]
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=2143224767]
+layer = 20
+
+[node name="FadeRect" type="ColorRect" parent="TransitionLayer" unique_id=1466375725]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

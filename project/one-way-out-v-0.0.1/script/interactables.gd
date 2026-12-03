@@ -13,6 +13,8 @@ enum InteractType {
 
 @export var interactType: InteractType = InteractType.PUZZLE
 
+@export_file("*.tscn") var destination_room: String = ""
+
 @export var isEnabled: bool = true:
 	set(value):
 		isEnabled = value

@@ -9,32 +9,70 @@ enum difficultyLevel {
 
 var difficulty: difficultyLevel = difficultyLevel.EASY
 var incorrectAnswers: int = 0
-var incorrectMax: int = 3
+var incorrectMax: int = 9
 var timeRemaining: int = 300
 var requiredExamSheets: int = 4
 var hasKey: bool = false
 
-func _process(delta: float) -> void:
-	if Input.is_action_pressed("pause"):
+var alertTrackingActive: bool = false
+
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("pause"):
 		print("Pause button pressed")
+
+
+func start_alert_tracking() -> void:
+	incorrectAnswers = 0
+
+	match difficulty:
+		difficultyLevel.EASY:
+			incorrectMax = 9
+
+		difficultyLevel.MEDIUM:
+			incorrectMax = 6
+
+		difficultyLevel.HARD:
+			incorrectMax = 3
+
+	alertTrackingActive = true
+
+	print("Maximum incorrect answers: ", incorrectMax)
+
+
+func register_incorrect_answer() -> void:
+	if not alertTrackingActive:
+		return
+
+	incorrectAnswers = mini(
+		incorrectAnswers + 1, incorrectMax
+	)
+
+	print("Incorrect answers: ", incorrectAnswers, "/", incorrectMax)
+
+
+func get_alert_frame() -> int:
+	var ratio: float = float(incorrectAnswers) / incorrectMax
+	return clampi(floori(ratio * 4), 0, 4)
+
 
 func RestartGame() -> void:
 	difficulty = difficultyLevel.EASY
 	incorrectAnswers = 0
-	incorrectMax = 3
-	timeRemaining = 60
+	incorrectMax = 9
+	timeRemaining = 300
 	requiredExamSheets = 4
 	hasKey = false
+	alertTrackingActive = false
+
 
 func change_difficulty(new_difficulty: int) -> void:
 	difficulty = new_difficulty as difficultyLevel
 
+
 func PauseGame() -> void:
 	get_tree().paused = true
 
+
 func ResumeGame() -> void:
 	get_tree().paused = false
-
-
-	
-

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cosyn1gv6sqke"]
 
 [ext_resource type="Texture2D" uid="uid://62b22i87a7op" path="res://assets/rooms/hallway_exit.png" id="1_f6yn4"]
+[ext_resource type="Script" uid="uid://8jvq0l0t7yqq" path="res://script/interactables.gd" id="2_1tgbk"]
+[ext_resource type="Texture2D" uid="uid://bvlpehlayjets" path="res://assets/gui/button/back_button.png" id="3_uevh7"]
 
 [node name="Hallway2" type="Node2D" unique_id=1969795101]
 
@@ -14,3 +16,51 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_f6yn4")
 expand_mode = 1
+
+[node name="Interactables" type="Control" parent="CanvasLayer/TextureRect" unique_id=965633812]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftDoor" type="TextureButton" parent="CanvasLayer/TextureRect/Interactables" unique_id=832789500]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 135.0
+offset_right = 350.0
+offset_bottom = 507.0
+script = ExtResource("2_1tgbk")
+interactType = 0
+destination_room = "uid://cp2bujhe76s6i"
+
+[node name="RightDoor" type="TextureButton" parent="CanvasLayer/TextureRect/Interactables" unique_id=672297945]
+layout_mode = 0
+offset_left = 755.0
+offset_top = 118.0
+offset_right = 1129.0
+offset_bottom = 552.0
+script = ExtResource("2_1tgbk")
+
+[node name="FrontDoor" type="TextureButton" parent="CanvasLayer/TextureRect/Interactables" unique_id=1696783603]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 48.0
+offset_right = 694.0
+offset_bottom = 390.0
+
+[node name="BackButton" type="TextureButton" parent="CanvasLayer/TextureRect/Interactables" unique_id=1168206259]
+layout_mode = 0
+offset_left = 321.0
+offset_top = 433.0
+offset_right = 736.0
+offset_bottom = 630.0
+texture_pressed = ExtResource("3_uevh7")
+texture_hover = ExtResource("3_uevh7")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_1tgbk")
+interactType = 2
+destination_room = "uid://ch3bc36yot5wv"

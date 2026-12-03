@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bk0pnxdyw23nm" path="res://assets/fonts/PatrickHand-Regular.ttf" id="1_oq022"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oq022"]
-bg_color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+bg_color = Color(0.14509805, 0.14509805, 0.14509805, 0.6)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
