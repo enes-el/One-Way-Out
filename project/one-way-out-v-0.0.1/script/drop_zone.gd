@@ -30,10 +30,22 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 		placed_answer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		placed_answer.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		placed_answer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		placed_answer.size = data["preview_size"]
-		placed_answer.position = (size - placed_answer.size) / 2
+
+		# Resize the answer to fit inside the drop zone
+		var original_size: Vector2 = data["preview_size"]
+		var available_size: Vector2 = size - Vector2(20, 20)
+
+		var fit_scale: float = minf(
+			available_size.x / original_size.x,
+			available_size.y / original_size.y
+		)
+
+		fit_scale = minf(fit_scale, 1.0)
 
 		add_child(placed_answer)
+
+		placed_answer.size = original_size * fit_scale
+		placed_answer.position = (size - placed_answer.size) / 2
 
 		data["source"].hide()
 

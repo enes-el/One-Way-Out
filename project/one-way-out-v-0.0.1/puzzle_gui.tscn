@@ -27,10 +27,10 @@ stretch_mode = 5
 
 [node name="DropZone" type="Control" parent="CanvasLayer/PuzzleContainer/QuestionBox" unique_id=263050618]
 anchors_preset = 0
-offset_left = 108.0
-offset_top = 220.0
-offset_right = 478.0
-offset_bottom = 400.0
+offset_left = 110.0
+offset_top = 230.0
+offset_right = 490.0
+offset_bottom = 410.0
 script = ExtResource("2_g7m8e")
 
 [node name="AnswerButton1" parent="CanvasLayer/PuzzleContainer" unique_id=804140944 instance=ExtResource("2_wipuf")]

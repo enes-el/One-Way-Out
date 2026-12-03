@@ -92,6 +92,9 @@ func generate_puzzle(rng: int) -> void:
 
 				button.answer_value = choices[i]["answer"]
 
+				# Center and resize the answer artwork
+				button.align_answer()
+
 			return
 
 	push_error("Question not found: " + str(rng))
