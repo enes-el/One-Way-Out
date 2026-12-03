@@ -1,0 +1,59 @@
+extends Node
+
+# User settings config save file
+const SAVE_PATH = "user://settings.cfg"
+
+# Initial variables
+var volume: float = 0.5
+var fullscreen: bool = false
+
+func _ready() -> void:
+	load_settings()
+	change_volume()
+	update_display()
+	start_music()
+
+func set_volume(value: float) -> void:
+	volume = value
+	change_volume()
+	save_settings()
+
+func set_display(on : bool) -> void:
+	fullscreen = on
+	update_display()
+	save_settings()
+
+func change_volume() -> void:
+	var bus := AudioServer.get_bus_index("Master")
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(volume, 0.0001)))
+	AudioServer.set_bus_mute(bus, volume <= 0.0)
+
+func update_display() -> void:
+	if fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+
+func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("audio", "volume", volume)
+	cfg.set_value("display", "fullscreen", fullscreen)
+	var err := cfg.save(SAVE_PATH)
+	if err != OK:
+		push_error("Failed to save settings: %s" % error_string(err))
+
+func load_settings() -> void:
+	var cfg := ConfigFile.new()
+	var err := cfg.load(SAVE_PATH)
+	if err == OK:
+		volume = cfg.get_value("audio", "volume", 0.5)
+		fullscreen = cfg.get_value("display", "fullscreen", false)
+
+var music_player: AudioStreamPlayer
+
+func start_music() -> void:
+	music_player = AudioStreamPlayer.new()
+	music_player.stream = preload("res://audio/ruskerdax_-_puzzling.mp3")  # change to your file's path
+	music_player.bus = "Master"
+	add_child(music_player)
+	music_player.play()
