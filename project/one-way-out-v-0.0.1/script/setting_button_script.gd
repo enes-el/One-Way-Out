@@ -7,7 +7,7 @@ func _ready() -> void:
 	volume_slider.min_value = 0.0
 	volume_slider.max_value = 1.0
 	volume_slider.step = 0.01
-	volume_slider.custom_minimum_size.x = 100
+	volume_slider.custom_minimum_size.x = 275
 
 	volume_slider.set_value_no_signal(GameSettings.volume)
 	fullscreen_button.set_pressed_no_signal(GameSettings.fullscreen)
