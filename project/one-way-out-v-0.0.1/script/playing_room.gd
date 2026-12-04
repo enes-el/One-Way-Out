@@ -57,6 +57,7 @@ func _ready() -> void:
 
 	initialize_questions()
 	change_room(starting_room)
+	GameSettings.start_music()
 
 	print("Playing Room ready")
 
@@ -279,7 +280,7 @@ func _on_puzzle_solved() -> void:
 		complete_room_puzzle()
 		close_puzzle()
 		return
-
+	
 	# Disable the completed basement puzzle
 	if is_instance_valid(active_interactable):
 		active_interactable.isEnabled = false

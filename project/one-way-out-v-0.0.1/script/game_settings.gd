@@ -28,7 +28,7 @@ func _ready() -> void:
 	load_settings()
 	change_volume()
 	update_display()
-	start_music()
+
 
 func set_volume(value: float) -> void:
 	volume = value

@@ -134,6 +134,7 @@ func generate_puzzle(rng: int) -> void:
 func check_answer(question: int, answer: int) -> bool:
 	if question == self.question and answer == self.answer:
 		isSolved = true
+		GameSettings.play_sound_effect(GameSettings.puzzle_correct_sound_path)
 		return true
-
+	GameSettings.play_sound_effect(GameSettings.puzzle_incorrect_sound_path)
 	return false
