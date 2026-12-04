@@ -3,9 +3,19 @@
 [ext_resource type="Texture2D" uid="uid://dmuxgs80e3uky" path="res://assets/gui/meter_ui/meter_empty.png" id="1_j8hx6"]
 [ext_resource type="Script" uid="uid://bl124445mfun1" path="res://script/alert_gui.gd" id="1_mnqad"]
 [ext_resource type="Texture2D" uid="uid://c00a3utgxnc0a" path="res://assets/gui/meter_ui/meter_full.png" id="2_mq8bn"]
-[ext_resource type="Texture2D" uid="uid://gr01ub514edw" path="res://assets/gui/meter_ui/meter_half.png" id="3_b80qb"]
-[ext_resource type="Texture2D" uid="uid://i5n3dl31w5v6" path="res://assets/gui/meter_ui/meter_nearly_full.png" id="4_4js1q"]
-[ext_resource type="Texture2D" uid="uid://bbcueqb3v6skh" path="res://assets/gui/meter_ui/meter_quarter.png" id="5_257gu"]
+[ext_resource type="Texture2D" uid="uid://x1pppuicey7y" path="res://assets/gui/meter_ui/easy_meter1.png" id="3_41mh7"]
+[ext_resource type="Texture2D" uid="uid://db8r4dc83ob63" path="res://assets/gui/meter_ui/easy_meter2.png" id="4_hqiub"]
+[ext_resource type="Texture2D" uid="uid://32ha586y8so1" path="res://assets/gui/meter_ui/easy_meter3.png" id="5_th16x"]
+[ext_resource type="Texture2D" uid="uid://dfd7qwqe3w8m" path="res://assets/gui/meter_ui/easy_meter4.png" id="6_2r28a"]
+[ext_resource type="Texture2D" uid="uid://dru3ddlc7anpa" path="res://assets/gui/meter_ui/easy_meter5.png" id="7_leue8"]
+[ext_resource type="Texture2D" uid="uid://csupgo51lclwd" path="res://assets/gui/meter_ui/easy_meter6.png" id="8_gqshc"]
+[ext_resource type="Texture2D" uid="uid://bmcli7rplx3gd" path="res://assets/gui/meter_ui/easy_meter7.png" id="9_i3va8"]
+[ext_resource type="Texture2D" uid="uid://dkyl5ocrci4ur" path="res://assets/gui/meter_ui/easy_meter8.png" id="10_2tg86"]
+[ext_resource type="Texture2D" uid="uid://bl8es8te85w28" path="res://assets/gui/meter_ui/hard_meter1.png" id="12_i1ryq"]
+[ext_resource type="Texture2D" uid="uid://bpq4i5al2vwpr" path="res://assets/gui/meter_ui/hard_meter2.png" id="13_73lef"]
+[ext_resource type="Texture2D" uid="uid://0a2cjk2gtndo" path="res://assets/gui/meter_ui/med_meter1.png" id="14_1td0b"]
+[ext_resource type="Texture2D" uid="uid://cbtr466fekg1r" path="res://assets/gui/meter_ui/med_meter3.png" id="15_yr32a"]
+[ext_resource type="Texture2D" uid="uid://wsuuwriji1pv" path="res://assets/gui/meter_ui/med_meter5.png" id="16_nhbtd"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jwskl"]
 animations = [{
@@ -14,19 +24,77 @@ animations = [{
 "texture": ExtResource("1_j8hx6")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_257gu")
+"texture": ExtResource("3_41mh7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_b80qb")
+"texture": ExtResource("4_hqiub")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_4js1q")
+"texture": ExtResource("5_th16x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2r28a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_leue8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gqshc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_i3va8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2tg86")
 }, {
 "duration": 1.0,
 "texture": ExtResource("2_mq8bn")
 }],
 "loop": 0,
-"name": &"default",
+"name": &"easy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j8hx6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_i1ryq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_73lef")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mq8bn")
+}],
+"loop": 1,
+"name": &"hard",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j8hx6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_1td0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_i1ryq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_yr32a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_73lef")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nhbtd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mq8bn")
+}],
+"loop": 1,
+"name": &"medium",
 "speed": 5.0
 }]
 
@@ -38,5 +106,4 @@ script = ExtResource("1_mnqad")
 position = Vector2(5.000061, -3.999878)
 scale = Vector2(0.84704584, 0.84704584)
 sprite_frames = SubResource("SpriteFrames_jwskl")
-frame = 4
-frame_progress = 0.26756242
+animation = &"easy"
