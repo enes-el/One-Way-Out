@@ -93,6 +93,7 @@ func change_room(path: String) -> bool:
 			node.interacted.connect(_on_interacted)
 
 	setup_room_puzzles()
+	update_front_door()
 
 	return true
 
@@ -213,6 +214,10 @@ func _on_interacted(interactable: Interactables) -> void:
 		Interactables.InteractType.HALLWAY:
 			if not interactable.destination_room.is_empty():
 				transition_to_room(interactable.destination_room)
+
+		Interactables.InteractType.FRONTDOOR:
+			if GameManager.examSheets >= GameManager.requiredExamSheets:
+				trigger_victory()
 
 
 func is_in_basement() -> bool:
@@ -367,6 +372,20 @@ func finish_basement() -> void:
 	print("Basement completed!")
 
 
+func update_front_door() -> void:
+	var front_door = current_room.find_child(
+		"FrontDoor", true, false
+	) as Interactables
+
+	if front_door == null:
+		return
+
+	# Unlock the front door once all exam pieces are collected
+	front_door.isEnabled = (
+		GameManager.examSheets >= GameManager.requiredExamSheets
+	)
+
+
 func trigger_defeat() -> void:
 	# Prevent the game from ending more than once
 	if is_game_over:
@@ -386,4 +405,25 @@ func show_defeat() -> void:
 
 	get_tree().change_scene_to_file(
 		"res://roomscenes/defeat.tscn"
+	)
+
+
+func trigger_victory() -> void:
+	# Prevent the game from ending more than once
+	if is_game_over:
+		return
+
+	is_game_over = true
+	GameManager.alertTrackingActive = false
+
+	print("Victory! Player escaped!")
+
+	call_deferred("show_victory")
+
+
+func show_victory() -> void:
+	GameManager.ResumeGame()
+
+	get_tree().change_scene_to_file(
+		"res://end_screen.tscn"
 	)

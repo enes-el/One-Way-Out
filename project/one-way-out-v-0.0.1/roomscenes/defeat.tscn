@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://qu0diu02o1f6"]
 
 [ext_resource type="Texture2D" uid="uid://daq7vcahb4hf5" path="res://assets/gui/cutscenes/defeat.png" id="1_8o3yf"]
+[ext_resource type="Script" uid="uid://cqtyf3a2lpfyd" path="res://script/end_script.gd" id="1_lmnge"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1s85s"]
 
@@ -8,6 +9,7 @@
 material = SubResource("CanvasItemMaterial_1s85s")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1512073466]
+script = ExtResource("1_lmnge")
 
 [node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=811804298]
 anchors_preset = 15
@@ -18,3 +20,12 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("1_8o3yf")
 expand_mode = 1
+
+[node name="ReturnButton" type="Button" parent="CanvasLayer" unique_id=2052766302]
+offset_left = 387.0
+offset_top = 559.0
+offset_right = 675.0
+offset_bottom = 601.0
+text = "Return"
+
+[connection signal="pressed" from="CanvasLayer/ReturnButton" to="CanvasLayer" method="_on_return_button_pressed"]
