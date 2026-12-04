@@ -6,10 +6,12 @@ extends VBoxContainer
 
 const SETTINGS_SCENE := preload("res://setting_screen_game.tscn")
 
+
 @onready var back_button: Button = $Back
 @onready var setting_button: Button = $Settings
 @onready var main_menu_button: Button = $MainMenu
 @onready var pause_layer: CanvasLayer = get_parent()
+
 
 var settings_screen: Node = null
 
@@ -35,10 +37,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func pause() -> void:
 	pause_layer.show()
 	back_button.grab_focus()
-
+	GameSettings.set_muffled(true)
 
 func resume() -> void:
 	pause_layer.hide()
+	GameSettings.set_muffled(false)
 	GameManager.ResumeGame()
 
 
@@ -64,5 +67,6 @@ func _close_settings() -> void:
 
 
 func _on_main_menu_pressed() -> void:
+	GameSettings.set_muffled(false)
 	GameManager.ResumeGame()
 	get_tree().change_scene_to_file("res://title_screen.tscn")

@@ -1,5 +1,13 @@
 extends Node
 
+const MUFFLED_HZ := 600.0
+const CLEAR_HZ := 20000.0
+const PAUSED_DB := -1.0
+const NORMAL_DB := 0.0
+
+@onready var music_bus := AudioServer.get_bus_index("Music")
+@onready var lowpass := AudioServer.get_bus_effect(music_bus, 0) as AudioEffectLowPassFilter
+
 # User settings config save file
 const SAVE_PATH = "user://settings.cfg"
 
@@ -8,6 +16,9 @@ var volume: float = 0.5
 var fullscreen: bool = false
 
 func _ready() -> void:
+	# Keep running while the game is paused, so the music keeps playing
+	# and the muffle tween can finish
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_settings()
 	change_volume()
 	update_display()
@@ -53,6 +64,20 @@ var music_player: AudioStreamPlayer
 func start_music() -> void:
 	music_player = AudioStreamPlayer.new()
 	music_player.stream = preload("res://audio/ruskerdax_-_puzzling.mp3") # change to your file's path
-	music_player.bus = "Master"
+	music_player.bus = "Music"
 	add_child(music_player)
 	music_player.play()
+
+func set_muffled(on: bool) -> void:
+	# The filter starts disabled in the bus layout: switch it on from "clear"
+	if not AudioServer.is_bus_effect_enabled(music_bus, 0):
+		lowpass.cutoff_hz = CLEAR_HZ
+		AudioServer.set_bus_effect_enabled(music_bus, 0, true)
+	var tween := create_tween().set_parallel()
+	tween.tween_property(lowpass, "cutoff_hz", MUFFLED_HZ if on else CLEAR_HZ, 0.3)
+	tween.tween_method(_set_music_db,
+		AudioServer.get_bus_volume_db(music_bus),
+		PAUSED_DB if on else NORMAL_DB, 0.3)
+
+func _set_music_db(db: float) -> void:
+	AudioServer.set_bus_volume_db(music_bus, db)
