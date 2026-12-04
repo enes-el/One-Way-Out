@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bx5kpbmqxjl8g" path="res://assets/rooms/living_room.png" id="1_acrbo"]
 [ext_resource type="Script" uid="uid://8jvq0l0t7yqq" path="res://script/interactables.gd" id="2_fnd8u"]
 
-[node name="Kitchen" type="Node2D" unique_id=1412427314]
+[node name="Living_Room" type="Node2D" unique_id=1412427314]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1476683242]
 

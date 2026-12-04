@@ -44,6 +44,7 @@ offset_right = 1129.0
 offset_bottom = 552.0
 script = ExtResource("2_1tgbk")
 interactType = 0
+destination_room = "uid://40kvpvjpweod"
 
 [node name="FrontDoor" type="TextureButton" parent="CanvasLayer/TextureRect/Interactables" unique_id=1696783603]
 layout_mode = 0
