@@ -5,7 +5,7 @@ extends Node
 @onready var alert_meter = $HUD/AlertMeter
 @onready var objective_gui = $GUI/Objective
 @onready var timer_gui = $HUD/TimerGui
-@onready var item_gui = $GUI/ItemGui
+@onready var item_gui = $HUD/ItemGui
 @onready var room_slot: Node2D = $RoomSlot
 
 @onready var puzzle_layer: CanvasLayer = $PuzzleGui/CanvasLayer

@@ -20,11 +20,15 @@ enum InteractType {
 		isEnabled = value
 		disabled = not value
 
+		if value:
+			mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		else:
+			mouse_default_cursor_shape = Control.CURSOR_ARROW
+
 
 func _ready() -> void:
-	disabled = not isEnabled
+	isEnabled = isEnabled
 	pressed.connect(interact)
-
 
 func interact() -> void:
 	if not isEnabled:
