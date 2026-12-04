@@ -62,16 +62,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_qqeky")
 
-[node name="LeftMidCabinetPuzzle" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=194203349]
+[node name="BigBlueRugPuzzle" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=194203349]
 anchors_preset = -1
 anchor_left = 0.917
 anchor_top = 0.39
 anchor_right = 0.934
 anchor_bottom = 0.401
-offset_left = 54.0
-offset_top = 437.0
-offset_right = 110.0
-offset_bottom = 556.0
+offset_left = 416.0
+offset_top = 445.0
+offset_right = 819.0
+offset_bottom = 645.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_qqeky")
