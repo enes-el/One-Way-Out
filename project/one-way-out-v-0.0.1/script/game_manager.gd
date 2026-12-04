@@ -12,19 +12,18 @@ var incorrectMax: int = 9
 var timeRemaining: int = 300
 var requiredExamSheets: int = 4
 var hasKey: bool = false
-#New variable to track the current room path UPDATE IT TO SRS
-var current_room_path: String = ""
-var current_objective: String = "basement_obj"
 
 var alertTrackingActive: bool = false
 
+
+func _ready() -> void:
+	# Keep running while the tree is paused so F11 still works on the pause menu
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+# Pause input is handled by the pause screen (script/pause.gd), which lives
+# inside playing_room and runs while the tree is paused.
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("pause"):
-		# Only pause from gameplay, not from the title/pause/settings screens
-		var scene := get_tree().current_scene
-		if scene and scene.scene_file_path == "res://playing_room.tscn":
-			print("Pause button pressed")
-			PauseGame()
 	if Input.is_action_just_pressed("fullscreen_f11"):
 		if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
@@ -76,8 +75,6 @@ func RestartGame() -> void:
 	requiredExamSheets = 4
 	hasKey = false
 	alertTrackingActive = false
-	current_room_path = ""
-	current_objective = "basement_obj"
 
 
 func change_difficulty(new_difficulty: int) -> void:
@@ -85,7 +82,7 @@ func change_difficulty(new_difficulty: int) -> void:
 
 
 func PauseGame() -> void:
-	get_tree().change_scene_to_file("res://pause_screen.tscn")
+	get_tree().paused = true
 
 
 func ResumeGame() -> void:

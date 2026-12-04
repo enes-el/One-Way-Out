@@ -22,6 +22,14 @@ func _on_volume_changed(value: float) -> void:
 func _on_fullscreen_toggled(on: bool) -> void:
 	GameSettings.set_display(on)
 
-# Back button, needs to be updated when pause menu is implemented
+## Emitted by Back when this screen is opened as an overlay (e.g. from the pause menu).
+signal closed
+
+
+# Back button: close the overlay if something is listening (pause menu),
+# otherwise this is the standalone screen from the title menu.
 func _on_back_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://title_screen.tscn")
+	if closed.get_connections().size() > 0:
+		closed.emit()
+	else:
+		get_tree().change_scene_to_file("res://title_screen.tscn")
