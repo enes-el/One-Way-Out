@@ -8,6 +8,8 @@ const NORMAL_DB := 0.0
 const game_music_path := "res://audio/ruskerdax_-_puzzling.mp3"
 const door_sound_path := "res://audio/door_open_sfx.mp3"
 const footstep_sound_path := "res://audio/footstep_sfx.mp3"
+const puzzle_correct_sound_path := "res://audio/puzzle_correct_sfx.mp3"
+const puzzle_incorrect_sound_path := "res://audio/puzzle_incorrect_sfx.mp3"
 
 @onready var music_bus := AudioServer.get_bus_index("Music")
 @onready var lowpass := AudioServer.get_bus_effect(music_bus, 0) as AudioEffectLowPassFilter
