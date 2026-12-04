@@ -18,7 +18,6 @@ var current_objective: String = "basement_obj"
 
 var alertTrackingActive: bool = false
 
-
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("pause"):
 		# Only pause from gameplay, not from the title/pause/settings screens
