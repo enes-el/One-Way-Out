@@ -20,6 +20,7 @@ var current_room: Node2D = null
 var active_interactable: Interactables = null
 var is_transitioning: bool = false
 var in_basement: bool = true
+var is_game_over: bool = false
 
 var available_questions: Array[int] = []
 var room_puzzles: Dictionary = {}
@@ -44,6 +45,10 @@ func _ready() -> void:
 	fade_rect.hide()
 
 	puzzle.puzzle_solved.connect(_on_puzzle_solved)
+
+	# Connect both defeat conditions
+	GameManager.alert_limit_reached.connect(trigger_defeat)
+	timer_gui.time_expired.connect(trigger_defeat)
 
 	set_objective("basement_obj")
 
@@ -152,7 +157,7 @@ func setup_room_puzzles() -> void:
 
 
 func transition_to_room(path: String, leaving_basement: bool = false) -> void:
-	if is_transitioning:
+	if is_transitioning or is_game_over:
 		return
 
 	is_transitioning = true
@@ -166,6 +171,9 @@ func transition_to_room(path: String, leaving_basement: bool = false) -> void:
 	)
 
 	await fade_out.finished
+
+	if is_game_over:
+		return
 
 	var room_loaded: bool = change_room(path)
 
@@ -184,7 +192,7 @@ func transition_to_room(path: String, leaving_basement: bool = false) -> void:
 
 
 func _on_interacted(interactable: Interactables) -> void:
-	if puzzle_layer.visible or is_transitioning:
+	if puzzle_layer.visible or is_transitioning or is_game_over:
 		return
 
 	match interactable.interactType:
@@ -242,9 +250,15 @@ func open_puzzle(question_id: int) -> void:
 
 
 func _on_puzzle_solved() -> void:
+	if is_game_over:
+		return
+
 	print("Puzzle completed!")
 
 	await get_tree().create_timer(0.5).timeout
+
+	if is_game_over:
+		return
 
 	# Handle regular room puzzles separately
 	if not is_in_basement():
@@ -351,3 +365,25 @@ func finish_basement() -> void:
 	alert_meter.show()
 
 	print("Basement completed!")
+
+
+func trigger_defeat() -> void:
+	# Prevent the game from ending more than once
+	if is_game_over:
+		return
+
+	is_game_over = true
+	GameManager.alertTrackingActive = false
+
+	print("Game Over!")
+
+	call_deferred("show_defeat")
+
+
+func show_defeat() -> void:
+	# Resume the tree if the game ended while paused
+	GameManager.ResumeGame()
+
+	get_tree().change_scene_to_file(
+		"res://roomscenes/defeat.tscn"
+	)
