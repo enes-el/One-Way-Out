@@ -60,8 +60,10 @@ func save_settings() -> void:
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	var err := cfg.load(SAVE_PATH)
+
 	if err == OK:
 		volume = cfg.get_value("audio", "volume", 0.5)
+		fullscreen = cfg.get_value("display", "fullscreen", false)
 
 var music_player: AudioStreamPlayer
 
