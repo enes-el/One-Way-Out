@@ -15,11 +15,11 @@ extends Node
 
 @export_file("*.tscn") var starting_room: String = "res://roomscenes/basement_room.tscn"
 
-var current_room: Node2D = null
-var current_objective: String = ""
 
+var current_room: Node2D = null
 var active_interactable: Interactables = null
 var is_transitioning: bool = false
+var in_basement: bool = true
 
 var available_questions: Array[int] = []
 var room_puzzles: Dictionary = {}
@@ -45,7 +45,7 @@ func _ready() -> void:
 
 	puzzle.puzzle_solved.connect(_on_puzzle_solved)
 
-	objective_gui.get_node("AnimatedSprite2D").play("basement_obj")
+	set_objective("basement_obj")
 
 	initialize_questions()
 	change_room(starting_room)
@@ -64,6 +64,10 @@ func initialize_questions() -> void:
 	available_questions.shuffle()
 
 
+func set_objective(anim: String) -> void:
+	objective_gui.get_node("AnimatedSprite2D").play(anim)
+
+
 func change_room(path: String) -> bool:
 	var scene := load(path) as PackedScene
 
@@ -71,12 +75,13 @@ func change_room(path: String) -> bool:
 		push_error("change_room: could not load scene at '%s'" % path)
 		return false
 
-	if current_room:
+	if is_instance_valid(current_room):
 		room_slot.remove_child(current_room)
 		current_room.queue_free()
 
 	current_room = scene.instantiate()
 	room_slot.add_child(current_room)
+	print("Room changed to: ", current_room.name)
 
 	for node in current_room.find_children("*", "", true, false):
 		if node is Interactables:
@@ -264,12 +269,12 @@ func _on_puzzle_solved() -> void:
 		door.isEnabled = true
 		print("Basement door unlocked!")
 
-	objective_gui.get_node("AnimatedSprite2D").play("basement_exit_obj")
+	# Update the objective
+	set_objective("basement_exit_obj")
 
 	item_gui.show_key()
 
 	close_puzzle()
-
 
 
 func complete_room_puzzle() -> void:
@@ -315,11 +320,10 @@ func complete_room_puzzle() -> void:
 
 		# Update the objective
 		if GameManager.examSheets >= GameManager.requiredExamSheets:
-			objective_gui.get_node("AnimatedSprite2D").play("escape_obj")
+			set_objective("escape_obj")
 		else:
 			var animation_name = "exam_%d_obj" % GameManager.examSheets
-			objective_gui.get_node("AnimatedSprite2D").play(animation_name)
-
+			set_objective(animation_name)
 
 
 func close_puzzle() -> void:
@@ -337,7 +341,8 @@ func finish_basement() -> void:
 	GameManager.hasKey = false
 	item_gui.clear_inventory()
 
-	objective_gui.get_node("AnimatedSprite2D").play("exam_0_obj")
+	# Update the objective
+	set_objective("exam_0_obj")
 
 	GameManager.start_alert_tracking()
 

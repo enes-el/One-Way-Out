@@ -1,4 +1,3 @@
-
 extends Node
 signal alert_limit_reached
 
@@ -19,9 +18,21 @@ var hasKey: bool = false
 var alertTrackingActive: bool = false
 
 
+func _ready() -> void:
+	# Keep running while the tree is paused so F11 still works on the pause menu
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+# Pause input is handled by the pause screen (script/pause.gd), which lives
+# inside playing_room and runs while the tree is paused.
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("pause"):
-		print("Pause button pressed")
+	if Input.is_action_just_pressed("fullscreen_f11"):
+		if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			print("Windowed")
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+			print("Fullscreen")
 
 
 func start_alert_tracking() -> void:
