@@ -27,12 +27,7 @@ func _ready() -> void:
 # inside playing_room and runs while the tree is paused.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("fullscreen_f11"):
-		if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-			print("Windowed")
-		else:
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-			print("Fullscreen")
+		GameSettings.set_display(not GameSettings.fullscreen)
 
 
 func start_alert_tracking() -> void:

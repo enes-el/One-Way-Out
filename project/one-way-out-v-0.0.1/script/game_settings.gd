@@ -29,10 +29,10 @@ func change_volume() -> void:
 	AudioServer.set_bus_mute(bus, volume <= 0.0)
 
 func update_display() -> void:
-	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-	else:
+	if fullscreen:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 func save_settings() -> void:
 	var cfg := ConfigFile.new()
@@ -47,7 +47,6 @@ func load_settings() -> void:
 	var err := cfg.load(SAVE_PATH)
 	if err == OK:
 		volume = cfg.get_value("audio", "volume", 0.5)
-		fullscreen = cfg.get_value("display", "fullscreen", false)
 
 var music_player: AudioStreamPlayer
 
