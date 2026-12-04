@@ -18,7 +18,7 @@ func set_volume(value: float) -> void:
 	change_volume()
 	save_settings()
 
-func set_display(on : bool) -> void:
+func set_display(on: bool) -> void:
 	fullscreen = on
 	update_display()
 	save_settings()
@@ -29,10 +29,10 @@ func change_volume() -> void:
 	AudioServer.set_bus_mute(bus, volume <= 0.0)
 
 func update_display() -> void:
-	if fullscreen:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else:
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 func save_settings() -> void:
 	var cfg := ConfigFile.new()
@@ -53,7 +53,7 @@ var music_player: AudioStreamPlayer
 
 func start_music() -> void:
 	music_player = AudioStreamPlayer.new()
-	music_player.stream = preload("res://audio/ruskerdax_-_puzzling.mp3")  # change to your file's path
+	music_player.stream = preload("res://audio/ruskerdax_-_puzzling.mp3") # change to your file's path
 	music_player.bus = "Master"
 	add_child(music_player)
 	music_player.play()
