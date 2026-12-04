@@ -16,6 +16,12 @@ func start_countdown() -> void:
 	timer.start()
 
 
+# Continue from GameManager.timeRemaining without resetting it (used after unpausing)
+func resume_countdown() -> void:
+	update_display()
+	timer.start()
+
+
 func _on_timer_timeout() -> void:
 	GameManager.timeRemaining -= 1
 	update_display()

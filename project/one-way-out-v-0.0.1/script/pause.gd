@@ -1,19 +1,15 @@
 extends VBoxContainer
 
 @onready var back_button: Button = $Back
-@onready var difficulty_option: OptionButton = %DifficultyOption
+@onready var setting_button: Button = $Settings
+@onready var main_menu_button: Button = $MainMenu
 
-# Uses signals from start button to change to basement/tutorial scene.
-func _on_start_pressed() -> void:
+
+func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://playing_room.tscn")
-	GameManager.difficulty = difficulty_option.get_selected_id() as GameManager.difficultyLevel
-	print("Difficulty set to: ", GameManager.difficulty) # debug
 
-
-# Uses signals from setting button to change to setting scene.
 func _on_settings_pressed() -> void:
-	get_tree().change_scene_to_file("res://setting_screen.tscn")
+	get_tree().change_scene_to_file("res://setting_screen_game.tscn")
 
-# Uses signals from exit button to quit the game.
-func _on_exit_pressed() -> void:
-	get_tree().quit()
+func _on_main_menu_pressed() -> void:
+	get_tree().change_scene_to_file("res://title_screen.tscn")

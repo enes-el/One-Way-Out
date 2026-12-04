@@ -14,20 +14,35 @@ extends Node
 
 @export_file("*.tscn") var starting_room: String = "res://roomscenes/basement_room.tscn"
 
-var current_room: Node2D = null
-var current_objective: String = ""
 
+var current_room: Node2D = null
 var active_interactable: Interactables = null
 var is_transitioning: bool = false
+var in_basement: bool = true
+
 
 const FADE_OUT_DURATION: float = 0.5
 const FADE_IN_DURATION: float = 0.5
 
 
 func _ready() -> void:
-	alert_meter.hide()
-	timer_gui.hide()
-	item_gui.hide()
+	print("Playing Room ready")
+	if GameManager.current_room_path == "":
+		print("No current room, loading starting room")
+		alert_meter.hide()
+		timer_gui.hide()
+		item_gui.hide()
+		change_room(starting_room)
+	else:
+		print("Restoring room: ", GameManager.current_room_path)
+		change_room(GameManager.current_room_path)
+		# Only show the HUD pieces that were visible before pausing
+		alert_meter.visible = GameManager.alertTrackingActive
+		timer_gui.visible = GameManager.alertTrackingActive
+		item_gui.visible = GameManager.hasKey
+		if GameManager.alertTrackingActive:
+			timer_gui.resume_countdown()
+
 
 	puzzle_layer.layer = 10
 	puzzle_layer.hide()
@@ -37,11 +52,14 @@ func _ready() -> void:
 
 	puzzle.puzzle_solved.connect(_on_puzzle_solved)
 
-	objective_gui.get_node("AnimatedSprite2D").play("basement_obj")
+	objective_gui.get_node("AnimatedSprite2D").play(GameManager.current_objective)
 
-	change_room(starting_room)
 
-	print("Playing Room ready")
+
+
+func set_objective(anim: String) -> void:
+	GameManager.current_objective = anim
+	objective_gui.get_node("AnimatedSprite2D").play(anim)
 
 
 func change_room(path: String) -> bool:
@@ -51,12 +69,15 @@ func change_room(path: String) -> bool:
 		push_error("change_room: could not load scene at '%s'" % path)
 		return false
 
-	if current_room:
+	if is_instance_valid(current_room):
 		room_slot.remove_child(current_room)
 		current_room.queue_free()
 
 	current_room = scene.instantiate()
 	room_slot.add_child(current_room)
+	# Save the path (not the node) so the room can be rebuilt after pausing
+	GameManager.current_room_path = path
+	print("Room changed to: ", current_room.name)
 
 	# Connect all interactables in the current room
 	for node in current_room.find_children("*", "", true, false):
@@ -162,7 +183,7 @@ func _on_puzzle_solved() -> void:
 		print("Basement door unlocked!")
 
 	# Update the objective
-	objective_gui.get_node("AnimatedSprite2D").play("basement_exit_obj")
+	set_objective("basement_exit_obj")
 
 	# Display the key
 	item_gui.get_node("AnimatedSprite2D").play("key")
@@ -188,7 +209,7 @@ func finish_basement() -> void:
 	item_gui.hide()
 
 	# Update the objective
-	objective_gui.get_node("AnimatedSprite2D").play("exam_0_obj")
+	set_objective("exam_0_obj")
 
 	# Start the countdown and alertness tracking
 	GameManager.start_alert_tracking()

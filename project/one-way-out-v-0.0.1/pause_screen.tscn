@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cv4kxk0hficuo"]
 
 [ext_resource type="Texture2D" uid="uid://dugoyy1fe1fsd" path="res://assets/logo/owo_logo_horizontal.png" id="1_rk3l4"]
-[ext_resource type="Script" uid="uid://30gsg4mq3r8q" path="res://script/pause.gd" id="2_rk3l4"]
+[ext_resource type="Script" uid="uid://lxuomd8mka4h" path="res://script/pause.gd" id="2_rk3l4"]
 
 [node name="PauseScreen" type="Node2D" unique_id=814522667]
 
@@ -56,10 +56,10 @@ text = "Settings
 
 "
 
-[node name="MainMenuButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=91410605]
+[node name="MainMenu" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=91410605]
 layout_mode = 2
 text = "Return to Main Menu"
 
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Back" to="CanvasLayer/VBoxContainer" method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Back" to="CanvasLayer/VBoxContainer" method="_on_back_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Settings" to="CanvasLayer/VBoxContainer" method="_on_settings_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/MainMenuButton" to="CanvasLayer/VBoxContainer" method="_on_exit_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/MainMenu" to="CanvasLayer/VBoxContainer" method="_on_main_menu_pressed"]
