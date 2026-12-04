@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://73l7j8qcmfse" path="res://alert_gui.tscn" id="5_e0lj4"]
 [ext_resource type="PackedScene" uid="uid://cgb7x4mk6oi04" path="res://item_gui.tscn" id="5_q02uk"]
 [ext_resource type="PackedScene" uid="uid://cooale4fd0x84" path="res://puzzle_gui.tscn" id="6_0kwvb"]
+[ext_resource type="PackedScene" uid="uid://cv4kxk0hficuo" path="res://pause_screen.tscn" id="7_pause"]
 
 [node name="PlayingRoom" type="Node2D" unique_id=108586801]
 script = ExtResource("1_e0lj4")
@@ -41,3 +42,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="PauseScreen" parent="." unique_id=1730452918 instance=ExtResource("7_pause")]
