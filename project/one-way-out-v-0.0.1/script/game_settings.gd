@@ -10,6 +10,8 @@ const door_sound_path := "res://audio/door_open_sfx.mp3"
 const footstep_sound_path := "res://audio/footstep_sfx.mp3"
 const puzzle_correct_sound_path := "res://audio/puzzle_correct_sfx.mp3"
 const puzzle_incorrect_sound_path := "res://audio/puzzle_incorrect_sfx.mp3"
+const professor_sfx_path := "res://audio/professor_sfx.mp3"
+const title_music_path := "res://audio/ruskerdax_-_puzzling.mp3"
 
 @onready var music_bus := AudioServer.get_bus_index("Music")
 @onready var lowpass := AudioServer.get_bus_effect(music_bus, 0) as AudioEffectLowPassFilter
@@ -69,13 +71,22 @@ func load_settings() -> void:
 
 var music_player: AudioStreamPlayer
 
-func start_music() -> void:
+func start_music(path: String) -> void:
 	music_player = AudioStreamPlayer.new()
 	music_player.process_mode = Node.PROCESS_MODE_ALWAYS
-	music_player.stream = preload(game_music_path)
+	music_player.stream = load(path) as AudioStream
 	music_player.bus = "Music"
 	add_child(music_player)
 	music_player.play()
+
+func stop_music() -> void:
+	if is_instance_valid(music_player):
+		music_player.stop()
+		music_player.queue_free()
+		music_player = null
+
+func has_music() -> bool:
+	return is_instance_valid(music_player) and music_player.playing
 
 func set_muffled(on: bool) -> void:
 	# The filter starts disabled in the bus layout: switch it on from "clear"

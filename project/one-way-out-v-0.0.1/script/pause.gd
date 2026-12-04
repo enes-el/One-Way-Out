@@ -69,4 +69,5 @@ func _close_settings() -> void:
 func _on_main_menu_pressed() -> void:
 	GameSettings.set_muffled(false)
 	GameManager.ResumeGame()
+	GameSettings.stop_music()
 	get_tree().change_scene_to_file("res://title_screen.tscn")

@@ -7,6 +7,9 @@ extends VBoxContainer
 func _ready() -> void:
 	if OS.has_feature("web"):
 		exit_button.hide()
+	if not GameSettings.has_music():
+		GameSettings.start_music(GameSettings.title_music_path)
+		
 
 # Uses signals from start button to change to basement/tutorial scene.
 func _on_start_pressed() -> void:
@@ -15,6 +18,7 @@ func _on_start_pressed() -> void:
 	GameManager.difficulty = difficulty_option.get_selected_id() as GameManager.difficultyLevel
 
 	print("Difficulty set to: ", GameManager.difficulty)
+	GameSettings.stop_music()
 
 	get_tree().change_scene_to_file("res://playing_room.tscn")
 

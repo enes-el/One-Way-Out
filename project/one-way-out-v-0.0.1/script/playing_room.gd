@@ -57,7 +57,7 @@ func _ready() -> void:
 
 	initialize_questions()
 	change_room(starting_room)
-	GameSettings.start_music()
+	GameSettings.start_music(GameSettings.game_music_path)
 
 	print("Playing Room ready")
 
@@ -228,7 +228,10 @@ func _on_interacted(interactable: Interactables) -> void:
 			GameSettings.play_sound_effect(GameSettings.door_sound_path)
 			if GameManager.examSheets >= GameManager.requiredExamSheets:
 				trigger_victory()
-
+		
+		Interactables.InteractType.PROFESSOR:
+			GameSettings.play_sound_effect(GameSettings.professor_sfx_path)
+			trigger_defeat()
 
 func is_in_basement() -> bool:
 	return (
@@ -403,6 +406,7 @@ func trigger_defeat() -> void:
 
 	is_game_over = true
 	GameManager.alertTrackingActive = false
+	GameSettings.stop_music()
 
 	print("Game Over!")
 
@@ -420,6 +424,7 @@ func trigger_victory() -> void:
 
 	is_game_over = true
 	GameManager.alertTrackingActive = false
+	GameSettings.stop_music()
 
 	print("Victory! Player escaped!")
 

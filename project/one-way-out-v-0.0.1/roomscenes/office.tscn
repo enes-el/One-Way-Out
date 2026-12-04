@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://40kvpvjpweod"]
 
-[ext_resource type="Texture2D" uid="uid://cg73gc48odpmv" path="res://assets/rooms/office.png" id="1_pt86f"]
+[ext_resource type="Texture2D" uid="uid://bjj01gexnqh7u" path="res://assets/rooms/office.png" id="1_pt86f"]
 [ext_resource type="Script" uid="uid://8jvq0l0t7yqq" path="res://script/interactables.gd" id="2_vnwrh"]
 
 [node name="Office" type="Node2D" unique_id=1827431820]
@@ -38,12 +38,14 @@ anchor_left = 0.917
 anchor_top = 0.39
 anchor_right = 0.934
 anchor_bottom = 0.401
-offset_left = 255.0
-offset_top = 231.0
-offset_right = 353.0
-offset_bottom = 378.0
+offset_left = 335.0
+offset_top = 235.00002
+offset_right = 433.0
+offset_bottom = 382.0
 grow_horizontal = 2
 grow_vertical = 2
+rotation = 0.8300458
+scale = Vector2(0.8556552, 0.8510338)
 script = ExtResource("2_vnwrh")
 
 [node name="KeyboardPuzzle" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=1570666062]
@@ -52,12 +54,13 @@ anchor_left = 0.917
 anchor_top = 0.39
 anchor_right = 0.934
 anchor_bottom = 0.401
-offset_left = 921.0
-offset_top = 398.0
-offset_right = 1008.0
-offset_bottom = 529.0
+offset_left = 906.0
+offset_top = 403.99997
+offset_right = 993.0
+offset_bottom = 535.0
 grow_horizontal = 2
 grow_vertical = 2
+rotation = -0.24237704
 script = ExtResource("2_vnwrh")
 
 [node name="RugPuzzle" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=194203349]
@@ -75,11 +78,29 @@ grow_vertical = 2
 script = ExtResource("2_vnwrh")
 
 [node name="DoorButton" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=1419718428]
-offset_left = 40.0
-offset_top = 98.0
-offset_right = 240.0
-offset_bottom = 515.0
+offset_left = -14.000004
+offset_top = 156.00002
+offset_right = 186.0
+offset_bottom = 573.0
+rotation = -0.43312657
 focus_mode = 0
 script = ExtResource("2_vnwrh")
 interactType = 0
 destination_room = "uid://cosyn1gv6sqke"
+
+[node name="Professor" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=1611465529]
+anchors_preset = -1
+anchor_left = 0.917
+anchor_top = 0.39
+anchor_right = 0.934
+anchor_bottom = 0.401
+offset_left = 786.0
+offset_top = 156.0
+offset_right = 865.0
+offset_bottom = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.30803192
+scale = Vector2(1.6543497, 4.4101863)
+script = ExtResource("2_vnwrh")
+interactType = 4

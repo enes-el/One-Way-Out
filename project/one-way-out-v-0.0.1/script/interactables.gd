@@ -8,7 +8,8 @@ enum InteractType {
 	DOOR = 0,
 	PUZZLE = 1,
 	HALLWAY = 2,
-	FRONTDOOR = 3
+	FRONTDOOR = 3,
+	PROFESSOR = 4
 }
 
 @export var interactType: InteractType = InteractType.PUZZLE
