@@ -36,7 +36,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1549996473]
-layer = 11
+layer = 32
 
 [node name="AlertMeter" parent="HUD" unique_id=1275931659 instance=ExtResource("5_e0lj4")]
 position = Vector2(80, 510)
