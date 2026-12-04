@@ -137,14 +137,3 @@ func check_answer(question: int, answer: int) -> bool:
 		return true
 
 	return false
-
-
-# Temporary keyboard shortcuts for testing
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if not get_viewport().gui_is_dragging():
-			if event.keycode == KEY_R:
-				generate_puzzle(1)
-
-			if event.keycode == KEY_N:
-				generate_puzzle(get_rng())
