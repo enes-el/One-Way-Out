@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://73l7j8qcmfse" path="res://alert_gui.tscn" id="5_e0lj4"]
 [ext_resource type="PackedScene" uid="uid://cgb7x4mk6oi04" path="res://item_gui.tscn" id="5_q02uk"]
 [ext_resource type="PackedScene" uid="uid://cooale4fd0x84" path="res://puzzle_gui.tscn" id="6_0kwvb"]
-[ext_resource type="PackedScene" uid="uid://cv4kxk0hficuo" path="res://pause_screen.tscn" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://cv4kxk0hficuo" path="res://pause_screen.tscn" id="7_q02uk"]
 
 [node name="PlayingRoom" type="Node2D" unique_id=108586801]
 script = ExtResource("1_e0lj4")
@@ -15,19 +15,11 @@ script = ExtResource("1_e0lj4")
 
 [node name="GUI" type="CanvasLayer" parent="." unique_id=1208567987]
 
-[node name="AlertMeter" parent="GUI" unique_id=1275931659 instance=ExtResource("5_e0lj4")]
-position = Vector2(80, 510)
-scale = Vector2(0.14, 0.14)
-
 [node name="Objective" parent="GUI" unique_id=1537056183 instance=ExtResource("4_e0lj4")]
 position = Vector2(546, 98)
 
-[node name="TimerGui" parent="GUI" unique_id=937701646 instance=ExtResource("4_0kwvb")]
-position = Vector2(900, 25)
-
 [node name="ItemGui" parent="GUI" unique_id=474182516 instance=ExtResource("5_q02uk")]
 position = Vector2(1073, 77.00001)
-scale = Vector2(0.06, 0.06)
 
 [node name="PuzzleGui" parent="." unique_id=1899003383 instance=ExtResource("6_0kwvb")]
 
@@ -43,4 +35,14 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="PauseScreen" parent="." unique_id=1730452918 instance=ExtResource("7_pause")]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1549996473]
+layer = 11
+
+[node name="AlertMeter" parent="HUD" unique_id=1275931659 instance=ExtResource("5_e0lj4")]
+position = Vector2(80, 510)
+scale = Vector2(0.14, 0.14)
+
+[node name="TimerGui" parent="HUD" unique_id=937701646 instance=ExtResource("4_0kwvb")]
+position = Vector2(900, 25)
+
+[node name="PauseScreen" parent="." unique_id=814522667 instance=ExtResource("7_q02uk")]

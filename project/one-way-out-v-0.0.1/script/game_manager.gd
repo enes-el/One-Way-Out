@@ -1,4 +1,5 @@
 extends Node
+signal alert_limit_reached
 
 enum difficultyLevel {
 	EASY = 1,
@@ -11,6 +12,7 @@ var incorrectAnswers: int = 0
 var incorrectMax: int = 9
 var timeRemaining: int = 300
 var requiredExamSheets: int = 4
+var examSheets: int = 0
 var hasKey: bool = false
 
 var alertTrackingActive: bool = false
@@ -55,11 +57,16 @@ func register_incorrect_answer() -> void:
 	if not alertTrackingActive:
 		return
 
-	incorrectAnswers = mini(
-		incorrectAnswers + 1, incorrectMax
-	)
+	if incorrectAnswers >= incorrectMax:
+		return
+
+	incorrectAnswers += 1
 
 	print("Incorrect answers: ", incorrectAnswers, "/", incorrectMax)
+
+	if incorrectAnswers >= incorrectMax:
+		print("Maximum alertness reached!")
+		alert_limit_reached.emit()
 
 
 func get_alert_frame() -> int:
@@ -73,6 +80,7 @@ func RestartGame() -> void:
 	incorrectMax = 9
 	timeRemaining = 300
 	requiredExamSheets = 4
+	examSheets = 0
 	hasKey = false
 	alertTrackingActive = false
 

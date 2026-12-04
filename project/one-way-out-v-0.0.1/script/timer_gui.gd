@@ -1,5 +1,6 @@
 
 extends Node2D
+signal time_expired
 
 @onready var timer_label: Label = $Label
 @onready var timer: Timer = $Label/Timer
@@ -17,12 +18,16 @@ func start_countdown() -> void:
 
 
 func _on_timer_timeout() -> void:
-	GameManager.timeRemaining -= 1
+	GameManager.timeRemaining = maxi(
+		GameManager.timeRemaining - 1, 0
+	)
+
 	update_display()
 
 	if GameManager.timeRemaining <= 0:
 		timer.stop()
 		print("Time ran out!")
+		time_expired.emit()
 
 
 func update_display() -> void:

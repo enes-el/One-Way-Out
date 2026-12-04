@@ -43,6 +43,7 @@ offset_top = 118.0
 offset_right = 1129.0
 offset_bottom = 552.0
 script = ExtResource("2_1tgbk")
+interactType = 0
 
 [node name="FrontDoor" type="TextureButton" parent="CanvasLayer/TextureRect/Interactables" unique_id=1696783603]
 layout_mode = 0
@@ -50,6 +51,9 @@ offset_left = 390.0
 offset_top = 48.0
 offset_right = 694.0
 offset_bottom = 390.0
+script = ExtResource("2_1tgbk")
+interactType = 3
+isEnabled = false
 
 [node name="BackButton" type="TextureButton" parent="CanvasLayer/TextureRect/Interactables" unique_id=1168206259]
 layout_mode = 0
