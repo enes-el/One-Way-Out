@@ -28,41 +28,58 @@ script = ExtResource("2_fnd8u")
 interactType = 0
 destination_room = "uid://cosyn1gv6sqke"
 
-[node name="PuzzleButton3" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=1982010872]
+[node name="RedBookPuzzle" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=1375051556]
 anchors_preset = -1
 anchor_left = 0.917
 anchor_top = 0.39
 anchor_right = 0.934
 anchor_bottom = 0.401
-offset_left = 935.0
-offset_top = 335.0
-offset_right = 991.0
-offset_bottom = 378.0
+offset_left = 864.0
+offset_top = 301.0
+offset_right = 993.0
+offset_bottom = 381.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_fnd8u")
 
-[node name="PuzzleButton2" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=142783976]
+[node name="BrownBowlPuzzle" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=142783976]
 anchors_preset = -1
 anchor_left = 0.917
 anchor_top = 0.39
 anchor_right = 0.934
 anchor_bottom = 0.401
-offset_left = 166.0
-offset_top = 332.0
-offset_right = 368.41602
-offset_bottom = 466.872
+offset_left = 257.0
+offset_top = 162.0
+offset_right = 371.0
+offset_bottom = 205.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_fnd8u")
 
-[node name="PuzzleButton1" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=1375051556]
+[node name="MiddleShelfPuzzle" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=721609777]
 anchors_preset = -1
 anchor_left = 0.917
 anchor_top = 0.39
 anchor_right = 0.934
 anchor_bottom = 0.401
-offset_left = 719.0
-offset_top = 215.0
-offset_right = 775.0
-offset_bottom = 258.0
+offset_left = 332.0
+offset_top = 348.0
+offset_right = 750.0
+offset_bottom = 445.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_fnd8u")
+
+[node name="TreePuzzle" type="TextureButton" parent="CanvasLayer/Interactables" unique_id=1982010872]
+anchors_preset = -1
+anchor_left = 0.917
+anchor_top = 0.39
+anchor_right = 0.934
+anchor_bottom = 0.401
+offset_left = 1008.0
+offset_top = 19.0
+offset_right = 1142.0
+offset_bottom = 273.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_fnd8u")

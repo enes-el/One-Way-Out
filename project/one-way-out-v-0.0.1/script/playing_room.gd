@@ -1,9 +1,10 @@
 
 extends Node
 
-@onready var alert_meter = $GUI/AlertMeter
+
+@onready var alert_meter = $HUD/AlertMeter
 @onready var objective_gui = $GUI/Objective
-@onready var timer_gui = $GUI/TimerGui
+@onready var timer_gui = $HUD/TimerGui
 @onready var item_gui = $GUI/ItemGui
 @onready var room_slot: Node2D = $RoomSlot
 
@@ -20,14 +21,21 @@ var current_objective: String = ""
 var active_interactable: Interactables = null
 var is_transitioning: bool = false
 
+var available_questions: Array[int] = []
+var room_puzzles: Dictionary = {}
+
 const FADE_OUT_DURATION: float = 0.5
 const FADE_IN_DURATION: float = 0.5
 
 
 func _ready() -> void:
-	alert_meter.hide()
+	alert_meter.show()
 	timer_gui.hide()
 	item_gui.hide()
+
+	GameManager.alertTrackingActive = false
+	GameManager.incorrectAnswers = 0
+	GameManager.examSheets = 0
 
 	puzzle_layer.layer = 10
 	puzzle_layer.hide()
@@ -39,9 +47,21 @@ func _ready() -> void:
 
 	objective_gui.get_node("AnimatedSprite2D").play("basement_obj")
 
+	initialize_questions()
 	change_room(starting_room)
 
 	print("Playing Room ready")
+
+
+func initialize_questions() -> void:
+	available_questions.clear()
+
+	# Questions 2 through 17 are regular puzzles
+	# Question 1 is reserved for the basement
+	for id in range(2, 18):
+		available_questions.append(id)
+
+	available_questions.shuffle()
 
 
 func change_room(path: String) -> bool:
@@ -58,12 +78,72 @@ func change_room(path: String) -> bool:
 	current_room = scene.instantiate()
 	room_slot.add_child(current_room)
 
-	# Connect all interactables in the current room
 	for node in current_room.find_children("*", "", true, false):
 		if node is Interactables:
 			node.interacted.connect(_on_interacted)
 
+	setup_room_puzzles()
+
 	return true
+
+
+func setup_room_puzzles() -> void:
+	if is_in_basement():
+		return
+
+	var puzzle_buttons: Array[Interactables] = []
+
+	for node in current_room.find_children("*", "", true, false):
+		if node is Interactables:
+			if node.interactType == Interactables.InteractType.PUZZLE:
+				puzzle_buttons.append(node)
+
+	# Hallways do not contain puzzles
+	if puzzle_buttons.is_empty():
+		return
+
+	var room_path: String = current_room.scene_file_path
+
+	# Generate puzzle assignments only on the first visit
+	if not room_puzzles.has(room_path):
+		var required: int = int(GameManager.difficulty)
+
+		if puzzle_buttons.size() < required:
+			push_error("Not enough puzzle buttons in " + room_path)
+			return
+
+		if available_questions.size() < required:
+			push_error("Not enough unused questions")
+			return
+
+		puzzle_buttons.shuffle()
+
+		var new_room_state: Dictionary = {}
+
+		for i in range(required):
+			var button = puzzle_buttons[i]
+			var button_path: String = str(current_room.get_path_to(button))
+			var question_id: int = available_questions.pop_back()
+
+			new_room_state[button_path] = {
+				"question_id": question_id,
+				"solved": false
+			}
+
+			print(button.name, " assigned question ", question_id)
+
+		room_puzzles[room_path] = new_room_state
+
+	# Restore puzzle assignments and completion status
+	var room_state: Dictionary = room_puzzles[room_path]
+
+	for button in puzzle_buttons:
+		var button_path: String = str(current_room.get_path_to(button))
+
+		if room_state.has(button_path):
+			button.isEnabled = not room_state[button_path]["solved"]
+		else:
+			button.isEnabled = false
 
 
 func transition_to_room(path: String, leaving_basement: bool = false) -> void:
@@ -75,7 +155,6 @@ func transition_to_room(path: String, leaving_basement: bool = false) -> void:
 	fade_rect.modulate.a = 0.0
 	fade_rect.show()
 
-	# Fade to black
 	var fade_out = create_tween()
 	fade_out.tween_property(
 		fade_rect, "modulate:a", 1.0, FADE_OUT_DURATION
@@ -83,13 +162,11 @@ func transition_to_room(path: String, leaving_basement: bool = false) -> void:
 
 	await fade_out.finished
 
-	# Change rooms while the screen is black
 	var room_loaded: bool = change_room(path)
 
 	if room_loaded and leaving_basement:
 		finish_basement()
 
-	# Fade back in
 	var fade_in = create_tween()
 	fade_in.tween_property(
 		fade_rect, "modulate:a", 0.0, FADE_IN_DURATION
@@ -110,6 +187,8 @@ func _on_interacted(interactable: Interactables) -> void:
 			if is_in_basement():
 				active_interactable = interactable
 				open_puzzle(1)
+			else:
+				open_room_puzzle(interactable)
 
 		Interactables.InteractType.DOOR:
 			if is_in_basement():
@@ -130,6 +209,27 @@ func is_in_basement() -> bool:
 	)
 
 
+func open_room_puzzle(interactable: Interactables) -> void:
+	var room_path: String = current_room.scene_file_path
+	var button_path: String = str(current_room.get_path_to(interactable))
+
+	if not room_puzzles.has(room_path):
+		return
+
+	var room_state: Dictionary = room_puzzles[room_path]
+
+	if not room_state.has(button_path):
+		return
+
+	var puzzle_state: Dictionary = room_state[button_path]
+
+	if puzzle_state["solved"]:
+		return
+
+	active_interactable = interactable
+	open_puzzle(int(puzzle_state["question_id"]))
+
+
 func open_puzzle(question_id: int) -> void:
 	puzzle.generate_puzzle(question_id)
 	objective_gui.hide()
@@ -139,20 +239,23 @@ func open_puzzle(question_id: int) -> void:
 func _on_puzzle_solved() -> void:
 	print("Puzzle completed!")
 
-	# Allow the player to see the correct answer feedback
 	await get_tree().create_timer(0.5).timeout
 
-	# Disable the completed puzzle
+	# Handle regular room puzzles separately
+	if not is_in_basement():
+		complete_room_puzzle()
+		close_puzzle()
+		return
+
+	# Disable the completed basement puzzle
 	if is_instance_valid(active_interactable):
 		active_interactable.isEnabled = false
 
 	active_interactable = null
 
-	# Award the basement key
 	GameManager.hasKey = true
 	print("Basement key acquired!")
 
-	# Unlock the basement door
 	var door = current_room.find_child(
 		"DoorButton", true, false
 	) as Interactables
@@ -161,14 +264,62 @@ func _on_puzzle_solved() -> void:
 		door.isEnabled = true
 		print("Basement door unlocked!")
 
-	# Update the objective
 	objective_gui.get_node("AnimatedSprite2D").play("basement_exit_obj")
 
-	# Display the key
-	item_gui.get_node("AnimatedSprite2D").play("key")
-	item_gui.show()
+	item_gui.show_key()
 
 	close_puzzle()
+
+
+
+func complete_room_puzzle() -> void:
+	if not is_instance_valid(active_interactable):
+		return
+
+	var room_path: String = current_room.scene_file_path
+	var button_path: String = str(
+		current_room.get_path_to(active_interactable)
+	)
+
+	var room_state: Dictionary = room_puzzles[room_path]
+	var puzzle_state: Dictionary = room_state[button_path]
+
+	if puzzle_state["solved"]:
+		return
+
+	puzzle_state["solved"] = true
+	active_interactable.isEnabled = false
+
+	print("Completed room puzzle: ", active_interactable.name)
+
+	active_interactable = null
+
+	# Count completed puzzles in the room
+	var solved_count: int = 0
+
+	for state in room_state.values():
+		if state["solved"]:
+			solved_count += 1
+
+	print("Room progress: ", solved_count, "/", room_state.size())
+
+	# Award an exam sheet when all required puzzles are solved
+	if solved_count == room_state.size():
+		GameManager.examSheets += 1
+
+		print("Room completed!")
+		print("Exam sheets collected: ", GameManager.examSheets)
+
+		# Display the collected exam sheet
+		item_gui.show_exam_pieces(GameManager.examSheets)
+
+		# Update the objective
+		if GameManager.examSheets >= GameManager.requiredExamSheets:
+			objective_gui.get_node("AnimatedSprite2D").play("escape_obj")
+		else:
+			var animation_name = "exam_%d_obj" % GameManager.examSheets
+			objective_gui.get_node("AnimatedSprite2D").play(animation_name)
+
 
 
 func close_puzzle() -> void:
@@ -183,14 +334,11 @@ func exit_basement() -> void:
 
 
 func finish_basement() -> void:
-	# Consume the basement key
 	GameManager.hasKey = false
-	item_gui.hide()
+	item_gui.clear_inventory()
 
-	# Update the objective
 	objective_gui.get_node("AnimatedSprite2D").play("exam_0_obj")
 
-	# Start the countdown and alertness tracking
 	GameManager.start_alert_tracking()
 
 	timer_gui.show()

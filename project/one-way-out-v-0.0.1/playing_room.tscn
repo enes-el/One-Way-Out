@@ -14,19 +14,11 @@ script = ExtResource("1_e0lj4")
 
 [node name="GUI" type="CanvasLayer" parent="." unique_id=1208567987]
 
-[node name="AlertMeter" parent="GUI" unique_id=1275931659 instance=ExtResource("5_e0lj4")]
-position = Vector2(80, 510)
-scale = Vector2(0.14, 0.14)
-
 [node name="Objective" parent="GUI" unique_id=1537056183 instance=ExtResource("4_e0lj4")]
 position = Vector2(546, 98)
 
-[node name="TimerGui" parent="GUI" unique_id=937701646 instance=ExtResource("4_0kwvb")]
-position = Vector2(900, 25)
-
 [node name="ItemGui" parent="GUI" unique_id=474182516 instance=ExtResource("5_q02uk")]
 position = Vector2(1073, 77.00001)
-scale = Vector2(0.06, 0.06)
 
 [node name="PuzzleGui" parent="." unique_id=1899003383 instance=ExtResource("6_0kwvb")]
 
@@ -41,3 +33,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1549996473]
+layer = 11
+
+[node name="AlertMeter" parent="HUD" unique_id=1275931659 instance=ExtResource("5_e0lj4")]
+position = Vector2(80, 510)
+scale = Vector2(0.14, 0.14)
+
+[node name="TimerGui" parent="HUD" unique_id=937701646 instance=ExtResource("4_0kwvb")]
+position = Vector2(900, 25)
