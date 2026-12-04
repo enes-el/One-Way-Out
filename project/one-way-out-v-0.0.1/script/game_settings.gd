@@ -52,6 +52,7 @@ var music_player: AudioStreamPlayer
 
 func start_music() -> void:
 	music_player = AudioStreamPlayer.new()
+	music_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	music_player.stream = preload("res://audio/ruskerdax_-_puzzling.mp3") # change to your file's path
 	music_player.bus = "Master"
 	add_child(music_player)

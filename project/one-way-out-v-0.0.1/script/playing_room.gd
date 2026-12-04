@@ -25,8 +25,11 @@ var is_game_over: bool = false
 var available_questions: Array[int] = []
 var room_puzzles: Dictionary = {}
 
-const FADE_OUT_DURATION: float = 0.5
-const FADE_IN_DURATION: float = 0.5
+const FADE_OUT_DURATION: float = 0.75
+const FADE_IN_DURATION: float = 0.75
+const ENDING_FADE_DURATION: float = 0.75
+const DEFEAT_DELAY: float = 1.0
+const VICTORY_DELAY: float = 0.3
 
 
 func _ready() -> void:
@@ -187,6 +190,9 @@ func transition_to_room(path: String, leaving_basement: bool = false) -> void:
 	)
 
 	await fade_in.finished
+
+	if is_game_over:
+		return
 
 	fade_rect.hide()
 	is_transitioning = false
@@ -396,15 +402,10 @@ func trigger_defeat() -> void:
 
 	print("Game Over!")
 
-	call_deferred("show_defeat")
-
-
-func show_defeat() -> void:
-	# Resume the tree if the game ended while paused
-	GameManager.ResumeGame()
-
-	get_tree().change_scene_to_file(
-		"res://roomscenes/defeat.tscn"
+	call_deferred(
+		"play_ending",
+		"res://roomscenes/defeat.tscn",
+		DEFEAT_DELAY
 	)
 
 
@@ -418,12 +419,54 @@ func trigger_victory() -> void:
 
 	print("Victory! Player escaped!")
 
-	call_deferred("show_victory")
+	call_deferred(
+		"play_ending",
+		"res://end_screen.tscn",
+		VICTORY_DELAY
+	)
 
 
-func show_victory() -> void:
+func play_ending(scene_path: String, delay: float) -> void:
+	# Stop the countdown
+	timer_gui.timer.stop()
+
+	# Display the final alertness level
+	alert_meter.update_meter()
+
+	# Disable the pause menu
+	var pause_screen = get_node_or_null("PauseScreen")
+
+	if pause_screen != null:
+		pause_screen.process_mode = Node.PROCESS_MODE_DISABLED
+
+	# Freeze gameplay
+	get_tree().paused = true
+
+	# Allow the player to see the final HUD state
+	await get_tree().create_timer(delay, true).timeout
+
+	# Place the fade above every other interface
+	$TransitionLayer.layer = 40
+
+	if not fade_rect.visible:
+		fade_rect.modulate.a = 0.0
+
+	fade_rect.show()
+
+	# Fade to black even while gameplay is frozen
+	var ending_fade = create_tween()
+	ending_fade.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+
+	ending_fade.tween_property(
+		fade_rect,
+		"modulate:a",
+		1.0,
+		ENDING_FADE_DURATION
+	)
+
+	await ending_fade.finished
+
+	# Resume the tree before loading the ending screen
 	GameManager.ResumeGame()
 
-	get_tree().change_scene_to_file(
-		"res://end_screen.tscn"
-	)
+	get_tree().change_scene_to_file(scene_path)
