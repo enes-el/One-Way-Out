@@ -211,6 +211,7 @@ func _on_interacted(interactable: Interactables) -> void:
 				open_room_puzzle(interactable)
 
 		Interactables.InteractType.DOOR:
+			GameSettings.play_sound_effect(GameSettings.door_sound_path)
 			if is_in_basement():
 				if GameManager.hasKey:
 					exit_basement()
@@ -218,10 +219,12 @@ func _on_interacted(interactable: Interactables) -> void:
 				transition_to_room(interactable.destination_room)
 
 		Interactables.InteractType.HALLWAY:
+			GameSettings.play_sound_effect(GameSettings.footstep_sound_path)
 			if not interactable.destination_room.is_empty():
 				transition_to_room(interactable.destination_room)
 
 		Interactables.InteractType.FRONTDOOR:
+			GameSettings.play_sound_effect(GameSettings.door_sound_path)
 			if GameManager.examSheets >= GameManager.requiredExamSheets:
 				trigger_victory()
 

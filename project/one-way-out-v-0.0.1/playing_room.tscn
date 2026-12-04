@@ -32,6 +32,9 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
+[node name="PauseScreen" parent="TransitionLayer" unique_id=814522667 instance=ExtResource("7_q02uk")]
+position = Vector2(-423, 32)
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1549996473]
 layer = 32
 
@@ -42,7 +45,13 @@ scale = Vector2(0.14, 0.14)
 [node name="TimerGui" parent="HUD" unique_id=937701646 instance=ExtResource("4_0kwvb")]
 position = Vector2(900, 25)
 
-[node name="ItemGui" parent="HUD" unique_id=474182516 instance=ExtResource("5_q02uk")]
-position = Vector2(1073, 77.00001)
+[node name="Polygon2D" type="Polygon2D" parent="HUD" unique_id=1482527760]
+modulate = Color(0.23392546, 0.23392546, 0.2339254, 0.2784314)
+position = Vector2(1055.4, 557.40674)
+scale = Vector2(0.7279999, 0.76525384)
+polygon = PackedVector2Array(-85.714294, -82.85714, 92.85712, -82.85714, 92.85712, 85.71427, -82.85715, 85.71427)
+uv = PackedVector2Array(-85.714294, -82.85714, 92.85712, -82.85714, 92.85712, 85.71427, -82.85715, 85.71427)
 
-[node name="PauseScreen" parent="." unique_id=814522667 instance=ExtResource("7_q02uk")]
+[node name="ItemGui" parent="HUD" unique_id=474182516 instance=ExtResource("5_q02uk")]
+position = Vector2(1058.0001, 563)
+scale = Vector2(0.6999999, 0.6999999)

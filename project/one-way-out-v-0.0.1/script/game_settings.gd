@@ -5,6 +5,10 @@ const CLEAR_HZ := 20000.0
 const PAUSED_DB := -1.0
 const NORMAL_DB := 0.0
 
+const game_music_path := "res://audio/ruskerdax_-_puzzling.mp3"
+const door_sound_path := "res://audio/door_open_sfx.mp3"
+const footstep_sound_path := "res://audio/footstep_sfx.mp3"
+
 @onready var music_bus := AudioServer.get_bus_index("Music")
 @onready var lowpass := AudioServer.get_bus_effect(music_bus, 0) as AudioEffectLowPassFilter
 
@@ -64,7 +68,7 @@ var music_player: AudioStreamPlayer
 func start_music() -> void:
 	music_player = AudioStreamPlayer.new()
 	music_player.process_mode = Node.PROCESS_MODE_ALWAYS
-	music_player.stream = preload("res://audio/ruskerdax_-_puzzling.mp3") # change to your file's path
+	music_player.stream = preload(game_music_path)
 	music_player.bus = "Music"
 	add_child(music_player)
 	music_player.play()
@@ -82,3 +86,11 @@ func set_muffled(on: bool) -> void:
 
 func _set_music_db(db: float) -> void:
 	AudioServer.set_bus_volume_db(music_bus, db)
+
+func play_sound_effect(path: String) -> void:
+	var sfx_player := AudioStreamPlayer.new()
+	sfx_player.stream = load(path)
+	sfx_player.bus = "SFX"
+	add_child(sfx_player)
+	sfx_player.play()
+	print("Playing sound effect: ", path)

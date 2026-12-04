@@ -9,3 +9,10 @@
 - 4 gigabytes (GB) of RAM
 - Any graphic card compatible with DirectX 12 or later with full OpenGL 3.3 support.
 - Storage with more than 200 MB
+
+## credits
+music & sfx:
+	- music: ruskerdax_-_puzzling.mp3
+	- door sfx: wooden-door-opening-with-slow-creak-gfx-sounds-wooden-door-creak-room-reverb-3-1-0m02s.mp3
+	- foot step sfx: footsteps-in-a-hallway Sound Effect by freesound_community from Pixabay.mp3 Sound Effect by freesound_community
+
