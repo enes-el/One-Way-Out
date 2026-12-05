@@ -131,8 +131,8 @@ func generate_puzzle(question_entry: int) -> void:
 	push_error("Question not found: " + str(rng))
 
 
-func check_answer(question: int, answer: int) -> bool:
-	if question == self.question and answer == self.answer:
+func check_answer(question_type: int, answer_input: int) -> bool:
+	if question_type == self.question and answer_input == self.answer:
 		isSolved = true
 		GameSettings.play_sound_effect(GameSettings.puzzle_correct_sound_path)
 		return true

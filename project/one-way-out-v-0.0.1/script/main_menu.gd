@@ -2,6 +2,8 @@ extends VBoxContainer
 
 @onready var exit_button: Button = $Exit
 @onready var difficulty_option: OptionButton = %DifficultyOption
+@onready var start_button: Button = $Start
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 # Hide the Exit button when playing in a web browser.
 func _ready() -> void:
@@ -9,10 +11,17 @@ func _ready() -> void:
 		exit_button.hide()
 	if not GameSettings.has_music():
 		GameSettings.start_music(GameSettings.title_music_path)
+	
 		
 
 # Uses signals from start button to change to basement/tutorial scene.
 func _on_start_pressed() -> void:
+
+	animation_player.play("transition_out")
+	await(animation_player.animation_finished)
+	animation_player.play("mainbackground_to_cutscene")
+	await(animation_player.animation_finished)
+
 	GameManager.RestartGame()
 
 	GameManager.difficulty = difficulty_option.get_selected_id() as GameManager.difficultyLevel

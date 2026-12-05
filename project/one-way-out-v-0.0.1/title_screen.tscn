@@ -1,65 +1,646 @@
 [gd_scene format=3 uid="uid://bud4lfa0c62bq"]
 
+[ext_resource type="Texture2D" uid="uid://dktc6m84i7ho2" path="res://assets/gui/cutscenes/menu_screen.png" id="1_ig5kc"]
 [ext_resource type="Texture2D" uid="uid://dugoyy1fe1fsd" path="res://assets/logo/owo_logo_horizontal.png" id="1_v6p8y"]
+[ext_resource type="StyleBox" uid="uid://yvepolhsnjpv" path="res://assets/style_box_flat.tres" id="2_05l2w"]
 [ext_resource type="Script" uid="uid://5u5n1jskd0ee" path="res://script/main_menu.gd" id="2_ak2if"]
+[ext_resource type="Texture2D" uid="uid://blkfsrqe8v5sg" path="res://assets/gui/cutscenes/beginning_cutscene1.png" id="2_hafda"]
+[ext_resource type="Texture2D" uid="uid://bvt41vo426150" path="res://assets/gui/cutscenes/beginning_cutscene2.png" id="3_tpml5"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1s85s"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_b3lof"]
+font_size = 35
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_05l2w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TitleBackground:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/OptionBackground:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/BackgroundTexture:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1152, 648)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/BackgroundTexture:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/Cutscene1Texture:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/BackgroundTexture:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/FadeTexture:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/FadeTexture:color")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CanvasLayer/Panel/TalkText:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CanvasLayer/Panel:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CanvasLayer/Panel/TalkText:text")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Better go to the back"]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CanvasLayer/Panel:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(419, 57)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CanvasLayer/Panel:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(265, 502)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("CanvasLayer/Panel/TalkText:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(152, -1)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("CanvasLayer/Cutscene2Texture:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("CanvasLayer/BackgroundTexture:anchors_preset")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [15]
+}
+
+[sub_resource type="Animation" id="Animation_jqemp"]
+resource_name = "basement_transition"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Cutscene1Texture:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Cutscene2Texture:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/FadeTexture:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_tpml5"]
+resource_name = "mainbackground_to_cutscene"
+length = 13.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/BackgroundTexture:size")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1152, 648), Vector2(5633.7056, 3172)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/BackgroundTexture:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2942, -2199)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Cutscene1Texture:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 1.1333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/BackgroundTexture:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.1333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/FadeTexture:visible")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 1.8, 6, 8.4, 11.433333),
+"transitions": PackedFloat32Array(1, 1, 1.2745609, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/FadeTexture:color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1, 1.8333334, 6, 8.5, 13),
+"transitions": PackedFloat32Array(2.9281719, 1, 3, 5.098243, 0.8122524),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/Panel/TalkText:text")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(2.5, 3.8, 5, 9.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["Time to get the exam sheets to cheat 😎
+", "Hmm the doors locked
+
+", "Better check the basement
+
+", "Great it's unlocked >:)
+
+"]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/Panel/TalkText:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1.3195081),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CanvasLayer/Panel:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.5, 6.3333335, 9.533334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CanvasLayer/Panel:size")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.033333335, 2.5, 3.8, 5, 9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(696, 57), Vector2(696, 57), Vector2(404, 57), Vector2(472, 57), Vector2(391, 57)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CanvasLayer/Panel:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.033333335, 2.5, 3.8, 5, 9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(265, 502), Vector2(265, 502), Vector2(401, 502), Vector2(370, 502), Vector2(396, 502)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CanvasLayer/Panel/TalkText:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(2.5, 3.8, 9.066667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(10, 5), Vector2(7, 5), Vector2(7, 5)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CanvasLayer/Cutscene2Texture:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 6.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_hafda"]
+resource_name = "transition_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TitleBackground:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/OptionBackground:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Cutscene1Texture:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/BackgroundTexture:size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1152, 648)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/BackgroundTexture:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/BackgroundTexture:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/BackgroundTexture:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tpml5"]
+_data = {
+&"RESET": SubResource("Animation_05l2w"),
+&"basement_transition": SubResource("Animation_jqemp"),
+&"mainbackground_to_cutscene": SubResource("Animation_tpml5"),
+&"transition_out": SubResource("Animation_hafda")
+}
 
 [node name="main_menu" type="Node2D" unique_id=156071691]
 material = SubResource("CanvasItemMaterial_1s85s")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=466879952]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1198391642]
+[node name="BackgroundTexture" type="TextureRect" parent="CanvasLayer" unique_id=800579548]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.3764706, 0.9607843, 0.49803922, 1)
+texture = ExtResource("1_ig5kc")
+expand_mode = 1
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=864077428]
-anchors_preset = 5
+[node name="Cutscene1Texture" type="TextureRect" parent="CanvasLayer" unique_id=2097161575]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hafda")
+expand_mode = 1
+
+[node name="Cutscene2Texture" type="TextureRect" parent="CanvasLayer" unique_id=596619409]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_tpml5")
+expand_mode = 1
+
+[node name="FadeTexture" type="ColorRect" parent="CanvasLayer" unique_id=133109190]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1670764230]
+visible = false
+offset_left = 265.0
+offset_top = 502.0
+offset_right = 684.0
+offset_bottom = 559.0
+theme_override_styles/panel = ExtResource("2_05l2w")
+
+[node name="TalkText" type="Label" parent="CanvasLayer/Panel" unique_id=2023618789]
+visible = false
+layout_mode = 0
+offset_left = 152.0
+offset_top = -1.0
+offset_right = 833.0
+offset_bottom = 152.0
+text = "Better go to the back"
+label_settings = SubResource("LabelSettings_b3lof")
+
+[node name="TitleBackground" type="Panel" parent="CanvasLayer" unique_id=1211131372]
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -347.0
-offset_top = 1.0
-offset_right = 351.9906
-offset_bottom = 187.0
+offset_left = -231.0
+offset_top = 114.0
+offset_right = 231.0
+offset_bottom = 236.0
+grow_horizontal = 2
+theme_override_styles/panel = ExtResource("2_05l2w")
+
+[node name="TitleTexture" type="TextureRect" parent="CanvasLayer/TitleBackground" unique_id=864077428]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -208.56976
+offset_top = 7.0
+offset_right = 208.56976
+offset_bottom = 118.0
 grow_horizontal = 2
 texture = ExtResource("1_v6p8y")
 expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=298274928]
-anchors_preset = 8
+[node name="OptionBackground" type="Panel" parent="CanvasLayer" unique_id=1804700568]
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -107.0
-offset_top = -15.0
-offset_right = 111.0
-offset_bottom = 121.0
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -246.0
+offset_right = 177.0
+offset_bottom = -90.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
+theme_override_styles/panel = ExtResource("2_05l2w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/OptionBackground" unique_id=298274928]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -168.5
+offset_top = -145.61469
+offset_right = 167.5
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 0
 alignment = 1
 script = ExtResource("2_ak2if")
 
-[node name="Start" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=295414381]
+[node name="Start" type="Button" parent="CanvasLayer/OptionBackground/VBoxContainer" unique_id=295414381]
 layout_mode = 2
 action_mode = 0
 text = "Start
 "
 
-[node name="Difficulty" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=112745989]
+[node name="Difficulty" type="HBoxContainer" parent="CanvasLayer/OptionBackground/VBoxContainer" unique_id=112745989]
 layout_mode = 2
 alignment = 1
 
-[node name="LabelDifficulty" type="Button" parent="CanvasLayer/VBoxContainer/Difficulty" unique_id=237473633]
+[node name="LabelDifficulty" type="Button" parent="CanvasLayer/OptionBackground/VBoxContainer/Difficulty" unique_id=237473633]
 layout_mode = 2
 text = "Difficulty:"
 
-[node name="DifficultyOption" type="OptionButton" parent="CanvasLayer/VBoxContainer/Difficulty" unique_id=974069770]
+[node name="DifficultyOption" type="OptionButton" parent="CanvasLayer/OptionBackground/VBoxContainer/Difficulty" unique_id=974069770]
 unique_name_in_owner = true
 layout_mode = 2
 alignment = 1
@@ -72,18 +653,22 @@ popup/item_1/id = 2
 popup/item_2/text = "Hard"
 popup/item_2/id = 4
 
-[node name="Settings" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=260218245]
+[node name="Settings" type="Button" parent="CanvasLayer/OptionBackground/VBoxContainer" unique_id=260218245]
 layout_mode = 2
 action_mode = 0
 text = "Settings
 
 "
 
-[node name="Exit" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=156319043]
+[node name="Exit" type="Button" parent="CanvasLayer/OptionBackground/VBoxContainer" unique_id=156319043]
 layout_mode = 2
 text = "Exit
 "
 
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Start" to="CanvasLayer/VBoxContainer" method="_on_start_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Settings" to="CanvasLayer/VBoxContainer" method="_on_settings_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Exit" to="CanvasLayer/VBoxContainer" method="_on_exit_pressed"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/OptionBackground/VBoxContainer" unique_id=320692361]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_tpml5")
+
+[connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/Start" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/Settings" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_settings_pressed"]
+[connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/Exit" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_exit_pressed"]
