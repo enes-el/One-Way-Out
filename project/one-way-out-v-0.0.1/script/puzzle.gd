@@ -76,11 +76,11 @@ func get_wrong_choices(correct_answer: int) -> Array[Dictionary]:
 	return pool
 
 
-func generate_puzzle(rng: int) -> void:
-	self.rng = rng
+func generate_puzzle(question_entry: int) -> void:
+	self.rng = question_entry
 
 	for entry in questions:
-		if int(entry["number"]) == rng:
+		if int(entry["number"]) == question_entry:
 
 			var wrong_choices = get_wrong_choices(int(entry["answer"]))
 

@@ -18,7 +18,6 @@ func _on_start_pressed() -> void:
 	GameManager.difficulty = difficulty_option.get_selected_id() as GameManager.difficultyLevel
 
 	print("Difficulty set to: ", GameManager.difficulty)
-	GameSettings.stop_music()
 
 	get_tree().change_scene_to_file("res://playing_room.tscn")
 

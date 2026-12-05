@@ -4,6 +4,10 @@ const FADE_IN_DURATION: float = 0.75
 
 
 func _ready() -> void:
+	
+	GameSettings.stop_music()
+	GameSettings.start_music(GameSettings.game_over_music_path)
+
 	var fade_rect := ColorRect.new()
 
 	fade_rect.color = Color.BLACK
@@ -28,7 +32,9 @@ func _ready() -> void:
 	await fade_in.finished
 
 	fade_rect.queue_free()
+	
 
 
 func _on_return_button_pressed() -> void:
+	GameSettings.stop_music()
 	get_tree().change_scene_to_file("res://title_screen.tscn")

@@ -57,6 +57,7 @@ func _ready() -> void:
 
 	initialize_questions()
 	change_room(starting_room)
+	GameSettings.stop_music() # stop any music from the main menu
 	GameSettings.start_music(GameSettings.game_music_path)
 
 	print("Playing Room ready")

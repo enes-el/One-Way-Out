@@ -32,9 +32,6 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="PauseScreen" parent="TransitionLayer" unique_id=814522667 instance=ExtResource("7_q02uk")]
-position = Vector2(-423, 32)
-
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1549996473]
 layer = 32
 
@@ -55,3 +52,6 @@ uv = PackedVector2Array(-85.714294, -82.85714, 92.85712, -82.85714, 92.85712, 85
 [node name="ItemGui" parent="HUD" unique_id=474182516 instance=ExtResource("5_q02uk")]
 position = Vector2(1058.0001, 563)
 scale = Vector2(0.6999999, 0.6999999)
+
+[node name="PauseScreen" parent="." unique_id=814522667 instance=ExtResource("7_q02uk")]
+position = Vector2(-423, 32)
