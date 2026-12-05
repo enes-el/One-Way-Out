@@ -406,9 +406,9 @@ func trigger_defeat() -> void:
 		return
 
 	is_game_over = true
+	GameManager.playerWon = false
 	GameManager.alertTrackingActive = false
 	GameSettings.stop_music()
-	GameSettings.start_music(GameSettings.game_over_music_path)
 
 	print("Game Over!")
 
@@ -425,13 +425,13 @@ func trigger_victory() -> void:
 		return
 
 	is_game_over = true
+	GameManager.playerWon = true
 	GameManager.alertTrackingActive = false
 	GameSettings.stop_music()
-	GameSettings.start_music(GameSettings.win_music_path)
 
 	print("Victory! Player escaped!")
 
-	call_deferred(
+	call_deferred( 
 		"play_ending",
 		"res://roomscenes/win_screen.tscn",
 		VICTORY_DELAY

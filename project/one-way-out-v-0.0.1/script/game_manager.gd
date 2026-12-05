@@ -17,6 +17,9 @@ var hasKey: bool = false
 
 var alertTrackingActive: bool = false
 
+# Set by playing_room when the game ends; read by the end screens.
+var playerWon: bool = false
+
 
 func _ready() -> void:
 	# Keep running while the tree is paused so F11 still works on the pause menu
@@ -79,6 +82,7 @@ func RestartGame() -> void:
 	examSheets = 0
 	hasKey = false
 	alertTrackingActive = false
+	playerWon = false
 
 
 func change_difficulty(new_difficulty: int) -> void:
@@ -94,3 +98,7 @@ func ResumeGame() -> void:
 
 func get_time() -> int:
 	return timeRemaining
+
+
+func has_player_won() -> bool:
+	return playerWon

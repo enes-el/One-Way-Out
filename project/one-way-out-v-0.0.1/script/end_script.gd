@@ -5,13 +5,28 @@ const FADE_IN_DURATION: float = 0.75
 # Searched recursively: TimeLabel sits under Background in defeat.tscn
 # but directly under CanvasLayer in win_screen.tscn.
 @onready var time_remaining_label: Label = find_child("TimeLabel") as Label
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 func _ready() -> void:
 
-	var minutes: int = floori(GameManager.get_time() / 60.0)
-	var seconds: int = GameManager.get_time() % 60
 
-	time_remaining_label.text = str("COMPLETION TIME: ", "%02d:%02d" % [minutes, seconds])
+
+	if GameManager.has_player_won():
+		GameSettings.play_sound_effect(GameSettings.win_sound_path)
+		var total_time: int = 300 - GameManager.get_total_time()
+
+		var minutes: int = floori(total_time / 60.0)
+		var seconds: int = total_time % 60
+
+		time_remaining_label.text = str("COMPLETION TIME: ", "%02d:%02d" % [minutes, seconds])
+
+		animation_player.play("win")
+	else:
+		GameSettings.play_sound_effect(GameSettings.game_over_music_path)
+		animation_player.play("lose")
+
+
+	
 
 	var fade_rect := ColorRect.new()
 
