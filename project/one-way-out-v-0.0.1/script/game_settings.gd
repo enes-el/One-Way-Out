@@ -13,6 +13,7 @@ const puzzle_incorrect_sound_path := "res://audio/puzzle_incorrect_sfx.mp3"
 const professor_sfx_path := "res://audio/professor_sfx.mp3"
 const title_music_path := "res://audio/ruskerdax_-_puzzling.mp3"
 const game_over_music_path := "res://audio/game_over_music.mp3"
+const win_music_path := "res://audio/win_music.mp3"
 
 @onready var music_bus := AudioServer.get_bus_index("Music")
 @onready var lowpass := AudioServer.get_bus_effect(music_bus, 0) as AudioEffectLowPassFilter

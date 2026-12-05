@@ -25,4 +25,5 @@
 	- puzzle incorrect sfx: "wrong" Sound Effect by freesound_community from Pixabay.mp3 Sound Effect by freesound_community
 	- professor sfx: "Confused Male Voice Huh" Sound Effect by Official Profile from Pixabay
 	- game over sfx: "Game Over" Sound Effect by Kuzu420 from Pixabay
+	- win music: Sound Effect by u_it78ck90s3 from Pixabay
 	

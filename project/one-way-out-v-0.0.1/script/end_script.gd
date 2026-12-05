@@ -4,9 +4,6 @@ const FADE_IN_DURATION: float = 0.75
 
 
 func _ready() -> void:
-	
-	GameSettings.stop_music()
-	GameSettings.start_music(GameSettings.game_over_music_path)
 
 	var fade_rect := ColorRect.new()
 

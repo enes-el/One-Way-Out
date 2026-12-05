@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bf3wkrs3s25nr"]
 
-[ext_resource type="Script" uid="uid://cqtyf3a2lpfyd" path="res://script/end_script.gd" id="1_abjgy"]
-[ext_resource type="Texture2D" uid="uid://bw2d5fy16felo" path="res://assets/gui/cutscenes/victory.png" id="1_my301"]
+[ext_resource type="Script" uid="uid://cqtyf3a2lpfyd" path="res://script/end_script.gd" id="1_0qrhr"]
+[ext_resource type="Texture2D" uid="uid://bw2d5fy16felo" path="res://assets/gui/cutscenes/victory.png" id="2_cbntl"]
 
 [node name="End" type="Node2D" unique_id=1438638901]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=419730117]
-script = ExtResource("1_abjgy")
+script = ExtResource("1_0qrhr")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2140580541]
 anchors_preset = 15
@@ -14,7 +14,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_my301")
+texture = ExtResource("2_cbntl")
 expand_mode = 1
 
 [node name="ReturnButton" type="Button" parent="CanvasLayer" unique_id=570717635]
