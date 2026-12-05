@@ -1,11 +1,9 @@
 [gd_scene format=3 uid="uid://oaegmd33yp3x"]
 
-[ext_resource type="Script" uid="uid://cjayepfu6uq54" path="res://script/bathroom.gd" id="1_0ykx7"]
 [ext_resource type="Texture2D" uid="uid://dmo85juke5wnc" path="res://assets/rooms/bathroom.png" id="1_fed4x"]
 [ext_resource type="Script" uid="uid://8jvq0l0t7yqq" path="res://script/interactables.gd" id="3_qqeky"]
 
 [node name="Bathroom" type="Node2D" unique_id=1827431820]
-script = ExtResource("1_0ykx7")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1867805949]
 

@@ -1,3 +1,10 @@
+## Team Members:
+Project Manager: Jeaden Oriol\
+Programers: John Long, Henry Lee, Enes Elmasllari, Jeaden Oriol\
+Overall Creative Director: Enes Elmasllari\
+Scribe: Henry Lee\
+Time Manager: John Long
+
 # Installation:
 
 1. Unzip folder
@@ -13,12 +20,13 @@
 - 1 gigahertz (GHz) or faster with 2 or more cores on a compatible 64-bit processor or System on a Chip (SoC).
 - 4 gigabytes (GB) of RAM
 - Any graphic card compatible with DirectX 12 or later with full OpenGL 3.3 support.
-- Storage with more than 200 MB
+- Storage with more than 400 MB
 
 ## Credits:
 
 - Music & SFX:
 	- music: ruskerdax_-_puzzling.mp3
+	- main menu sound: "Suburban Green Space Atmosphere Breeze In Trees Birds Aircraft Pass" Music by Aleksandar Nikolic from Pixabay
 	- door sfx: wooden-door-opening-with-slow-creak-gfx-sounds-wooden-door-creak-room-reverb-3-1-0m02s.mp3
 	- foot step sfx: footsteps-in-a-hallway Sound Effect by freesound_community from Pixabay.mp3 Sound Effect by freesound_community
 	- puzzle correct sfx: "ding" Sound Effect by freesound_community from Pixabay.mp3 Sound Effect by freesound_community
@@ -27,3 +35,7 @@
 	- game over sfx: "Game Over" Sound Effect by Kuzu420 from Pixabay
 	- win music: Sound Effect by u_it78ck90s3 from Pixabay
 	
+
+## Claude Use:
+Commit: Merge origin/main: keep sorted GUI asset folders (on Nov 15)\
+Prompt: "why is there a merge conflict" -> (asked to fix merge by renaming/removing files to solve merge conflict) -> "yes" -> (fixed merge)

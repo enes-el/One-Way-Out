@@ -14,14 +14,18 @@ func _ready() -> void:
 		GameSettings.start_music(GameSettings.title_music_path)
 	
 		
-
-# Uses signals from start button to change to basement/tutorial scene.
 func _on_start_pressed() -> void:
+	# Block repeat presses: each press would start its own transition, and once
+	# the first one changes scene the others would hit get_tree() == null.
+	if start_button.disabled:
+		return
+	start_button.disabled = true
+	exit_button.disabled = true
 
 	animation_player.play("transition_out")
-	await(animation_player.animation_finished)
+	await (animation_player.animation_finished)
 	animation_player.play("mainbackground_to_cutscene")
-	await(animation_player.animation_finished)
+	await (animation_player.animation_finished)
 
 	GameManager.RestartGame()
 
