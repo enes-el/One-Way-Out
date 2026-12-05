@@ -516,7 +516,6 @@ material = SubResource("CanvasItemMaterial_1s85s")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=466879952]
 
 [node name="BackgroundTexture" type="TextureRect" parent="CanvasLayer" unique_id=800579548]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

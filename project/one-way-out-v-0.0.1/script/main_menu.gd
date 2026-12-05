@@ -7,6 +7,7 @@ extends VBoxContainer
 
 # Hide the Exit button when playing in a web browser.
 func _ready() -> void:
+	animation_player.play("RESET")
 	if OS.has_feature("web"):
 		exit_button.hide()
 	if not GameSettings.has_music():
