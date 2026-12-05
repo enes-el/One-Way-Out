@@ -5,6 +5,9 @@
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1s85s"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_lmnge"]
+font_size = 45
+
 [node name="Defeat" type="Node2D" unique_id=156071691]
 material = SubResource("CanvasItemMaterial_1s85s")
 
@@ -20,6 +23,18 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("1_8o3yf")
 expand_mode = 1
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer/Background" unique_id=1126193655]
+custom_maximum_size = Vector2(500, 150)
+propagate_maximum_size = true
+layout_mode = 0
+offset_left = -478.0
+offset_top = 198.0
+offset_right = -41.0
+offset_bottom = 335.0
+text = "COMPLETION TIME:"
+label_settings = SubResource("LabelSettings_lmnge")
+autowrap_mode = 3
 
 [node name="ReturnButton" type="Button" parent="CanvasLayer" unique_id=2052766302]
 offset_left = 387.0

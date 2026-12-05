@@ -28,6 +28,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("fullscreen_f11"):
 		GameSettings.set_display(not GameSettings.fullscreen)
+	
 
 
 func start_alert_tracking() -> void:
@@ -90,3 +91,6 @@ func PauseGame() -> void:
 
 func ResumeGame() -> void:
 	get_tree().paused = false
+
+func get_time() -> int:
+	return timeRemaining

@@ -12,7 +12,7 @@ font_size = 45
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=419730117]
 script = ExtResource("1_0qrhr")
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2140580541]
+[node name="WinTexture" type="TextureRect" parent="CanvasLayer" unique_id=2140580541]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -22,10 +22,17 @@ texture = ExtResource("2_cbntl")
 expand_mode = 1
 
 [node name="ReturnButton" type="Button" parent="CanvasLayer" unique_id=570717635]
-offset_left = 387.0
-offset_top = 559.0
-offset_right = 675.0
-offset_bottom = 601.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -100.0
+offset_right = 144.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "Return"
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1439411326]
@@ -42,12 +49,16 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("3_cbntl")
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=1421212534]
+[node name="TimeLabel" type="Label" parent="CanvasLayer" unique_id=1421212534]
+custom_maximum_size = Vector2(500, 150)
+propagate_maximum_size = true
 offset_left = 351.0
 offset_top = 253.0
-offset_right = 810.5652
-offset_bottom = 323.0
+offset_right = 788.0
+offset_bottom = 390.0
 text = "COMPLETION TIME:"
 label_settings = SubResource("LabelSettings_b3lof")
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [connection signal="pressed" from="CanvasLayer/ReturnButton" to="CanvasLayer" method="_on_return_button_pressed"]

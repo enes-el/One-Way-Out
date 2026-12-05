@@ -24,14 +24,14 @@ func _on_timer_timeout() -> void:
 
 	update_display()
 
-	if GameManager.timeRemaining <= 0:
+	if GameManager.get_time() <= 0:
 		timer.stop()
 		print("Time ran out!")
 		time_expired.emit()
 
 
 func update_display() -> void:
-	var minutes: int = floori(GameManager.timeRemaining / 60.0)
-	var seconds: int = GameManager.timeRemaining % 60
+	var minutes: int = floori(GameManager.get_time() / 60.0)
+	var seconds: int = GameManager.get_time() % 60
 
 	timer_label.text = "%02d:%02d" % [minutes, seconds]
