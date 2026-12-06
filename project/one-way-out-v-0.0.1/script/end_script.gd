@@ -5,8 +5,13 @@ const FADE_IN_DURATION: float = 0.75
 
 @onready var time_remaining_label: Label = find_child("TimeLabel") as Label
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var skip_button: Button = $AnimationPlayer/SkipButton
 
 func _ready() -> void:
+	if skip_button:
+		skip_button.visible = true
+		animation_player.animation_finished.connect(func(_anim): skip_button.visible = false)
+
 	if GameManager.has_player_won():
 		GameSettings.play_sound_effect(GameSettings.win_music_path)
 		var total_time: int = GameManager.get_time()
@@ -20,7 +25,6 @@ func _ready() -> void:
 	else:
 		GameSettings.play_sound_effect(GameSettings.game_over_music_path)
 		animation_player.play("lose")
-
 
 	var fade_rect := ColorRect.new()
 
@@ -47,6 +51,11 @@ func _ready() -> void:
 
 	fade_rect.queue_free()
 	
+func _on_skip_button_pressed() -> void:
+	if skip_button:
+		skip_button.visible = false
+	if animation_player.is_playing():
+		animation_player.advance(animation_player.current_animation_length)
 
 func _on_return_button_pressed() -> void:
 	GameSettings.stop_music()

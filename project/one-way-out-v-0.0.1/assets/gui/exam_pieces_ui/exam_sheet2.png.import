@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/exam_sheet2.png-6d91ae71ff7e8f86eaa2ea2a9c5d4
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

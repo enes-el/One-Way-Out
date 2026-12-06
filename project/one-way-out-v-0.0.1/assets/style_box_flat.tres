@@ -1,14 +1,14 @@
 [gd_resource type="StyleBoxFlat" format=3 uid="uid://yvepolhsnjpv"]
 
 [resource]
-bg_color = Color(0, 0, 0, 0.3254902)
+bg_color = Color(0, 0, 0, 0.14117648)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.3764706, 0.9607843, 0.49803922, 1)
+border_color = Color(0.16206557, 0.1620656, 0.16206557, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
-corner_detail = 19
+corner_detail = 20

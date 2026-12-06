@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/correct_answer_sheet.png-58cca4e6c98b6f859e5e
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

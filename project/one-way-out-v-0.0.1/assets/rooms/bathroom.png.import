@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/bathroom.png-577baa88ffb2566946248d8a98f1e251
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

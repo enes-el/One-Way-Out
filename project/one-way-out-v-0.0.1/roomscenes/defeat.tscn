@@ -184,4 +184,14 @@ color = Color(0, 0, 0, 1)
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_3ejqj")
 
+[node name="SkipButton" type="Button" parent="CanvasLayer/AnimationPlayer" unique_id=915268313]
+visible = false
+offset_left = 1016.0
+offset_top = 581.0
+offset_right = 1119.0
+offset_bottom = 622.1957
+action_mode = 0
+text = "Skip"
+
 [connection signal="pressed" from="CanvasLayer/ReturnButton" to="CanvasLayer" method="_on_return_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/AnimationPlayer/SkipButton" to="CanvasLayer" method="_on_skip_button_pressed"]

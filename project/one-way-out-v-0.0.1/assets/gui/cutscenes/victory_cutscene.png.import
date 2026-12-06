@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/victory_cutscene.png-46f61a12c192d3d0a55c03a2
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

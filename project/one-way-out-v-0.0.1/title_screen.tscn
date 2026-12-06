@@ -633,7 +633,6 @@ text = "Start
 
 [node name="Difficulty" type="HBoxContainer" parent="CanvasLayer/OptionBackground/VBoxContainer" unique_id=112745989]
 layout_mode = 2
-alignment = 1
 
 [node name="LabelDifficulty" type="Button" parent="CanvasLayer/OptionBackground/VBoxContainer/Difficulty" unique_id=237473633]
 layout_mode = 2
@@ -641,6 +640,8 @@ text = "Difficulty:"
 
 [node name="DifficultyOption" type="OptionButton" parent="CanvasLayer/OptionBackground/VBoxContainer/Difficulty" unique_id=974069770]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 15)
+custom_maximum_size = Vector2(500, 500)
 layout_mode = 2
 alignment = 1
 selected = 0
@@ -668,6 +669,16 @@ text = "Exit
 root_node = NodePath("../../../..")
 libraries/ = SubResource("AnimationLibrary_tpml5")
 
+[node name="SkipButton" type="Button" parent="CanvasLayer/OptionBackground/VBoxContainer/AnimationPlayer" unique_id=1314654129]
+visible = false
+offset_left = 1016.0
+offset_top = 581.0
+offset_right = 1119.0
+offset_bottom = 622.1957
+action_mode = 0
+text = "Skip"
+
 [connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/Start" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_start_pressed"]
 [connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/Settings" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_settings_pressed"]
 [connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/Exit" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_exit_pressed"]
+[connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/AnimationPlayer/SkipButton" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_skip_button_pressed"]
