@@ -101,7 +101,7 @@ header {
 }
 
 body {
-    background-image: url("assets/images/lot.jpg");
+    background-image: url("assets/images/menu_screen.png");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -128,8 +128,13 @@ body {
 }
 
 .screencapture-row-img{
-    flex: 1 1 120px;
-    max-width: 220px;
+    flex: 1 1 280px;          /* start around 280px, grow to fill the row */
+    min-width: 0;             /* lets them shrink on small screens */
+    max-width: 570px;         /* half the original width, still sharp */
+    width: 100%;
+    height: auto;             /* keeps the original proportions */
+    aspect-ratio: 1140 / 646; /* reserves the space before the image loads */
+    object-fit: cover;
     margin: 0;
     border-radius: 1rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
