@@ -193,4 +193,13 @@ color = Color(0, 0, 0, 1)
 root_node = NodePath("../TimeLabel")
 libraries/ = SubResource("AnimationLibrary_wke4q")
 
+[node name="SkipButton" type="Button" parent="CanvasLayer/AnimationPlayer" unique_id=1503963439]
+visible = false
+offset_left = 1016.0
+offset_top = 581.0
+offset_right = 1119.0
+offset_bottom = 622.1957
+action_mode = 0
+text = "Skip"
+
 [connection signal="pressed" from="CanvasLayer/ReturnButton" to="CanvasLayer" method="_on_return_button_pressed"]

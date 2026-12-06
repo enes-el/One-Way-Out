@@ -669,6 +669,16 @@ text = "Exit
 root_node = NodePath("../../../..")
 libraries/ = SubResource("AnimationLibrary_tpml5")
 
+[node name="SkipButton" type="Button" parent="CanvasLayer/OptionBackground/VBoxContainer/AnimationPlayer" unique_id=1314654129]
+visible = false
+offset_left = 1016.0
+offset_top = 581.0
+offset_right = 1119.0
+offset_bottom = 622.1957
+action_mode = 0
+text = "Skip"
+
 [connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/Start" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_start_pressed"]
 [connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/Settings" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_settings_pressed"]
 [connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/Exit" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_exit_pressed"]
+[connection signal="pressed" from="CanvasLayer/OptionBackground/VBoxContainer/AnimationPlayer/SkipButton" to="CanvasLayer/OptionBackground/VBoxContainer" method="_on_skip_button_pressed"]

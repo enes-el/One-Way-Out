@@ -5,10 +5,16 @@ Overall Creative Director: Enes Elmasllari\
 Scribe: Henry Lee\
 Time Manager: John Long
 
+# About:
+Play as a student that is about to steal their professor's exam sheet in order to cheat on their exam.
+Look around in the professor's house to find pieces of the exam sheet. Hurry as the professor is napping
+and could wake up at any time!
+
 # Installation:
 
 1. Unzip folder
 2. Click on file ending with .exe
+3. Space will skip the cutscene
 
 ## Notes:
 
@@ -25,7 +31,7 @@ Time Manager: John Long
 ## Credits:
 
 - Music & SFX:
-	- music: ruskerdax_-_puzzling.mp3
+	- music: ruskerdax_-_puzzling.mp3 by Odysee: odysee.com/@ruskerdax
 	- main menu sound: "Suburban Green Space Atmosphere Breeze In Trees Birds Aircraft Pass" Music by Aleksandar Nikolic from Pixabay
 	- door sfx: wooden-door-opening-with-slow-creak-gfx-sounds-wooden-door-creak-room-reverb-3-1-0m02s.mp3
 	- foot step sfx: footsteps-in-a-hallway Sound Effect by freesound_community from Pixabay.mp3 Sound Effect by freesound_community
