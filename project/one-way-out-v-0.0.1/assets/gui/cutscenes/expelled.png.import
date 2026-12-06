@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/expelled.png-ebd1928fbd4ca9d2e1c91355533c665b
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/objective_find_exam0.png-f9fd050ccb6a1f9a5126
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
