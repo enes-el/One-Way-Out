@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/hard_meter2.png-6227b39d2c6aacf9c03c02853f1a5
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

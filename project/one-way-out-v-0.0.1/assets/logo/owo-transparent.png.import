@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/owo-transparent.png-27c45e6e0ad9297680c7ad1b1
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

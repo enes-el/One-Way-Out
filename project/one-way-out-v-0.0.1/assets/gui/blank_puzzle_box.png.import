@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/blank_puzzle_box.png-7a6f4521d1bef9a7b3cd7ffa
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

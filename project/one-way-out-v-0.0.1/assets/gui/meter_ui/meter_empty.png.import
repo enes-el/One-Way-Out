@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/meter_empty.png-0592d95d9bb66f0c47e078c2f7b8d
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

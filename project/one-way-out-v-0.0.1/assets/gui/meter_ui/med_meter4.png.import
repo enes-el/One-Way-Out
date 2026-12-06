@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/med_meter4.png-54272492ab01462ceec1e2d6f1afca
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

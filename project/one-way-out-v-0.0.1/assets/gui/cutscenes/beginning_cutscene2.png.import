@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/beginning_cutscene2.png-6d1d0ff90cdc1a671cae4
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

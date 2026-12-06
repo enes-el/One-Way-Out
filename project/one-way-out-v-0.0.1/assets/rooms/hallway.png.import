@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/hallway.png-765ece6973f136b87476c2d5b73ef21d.
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
