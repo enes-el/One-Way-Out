@@ -3,7 +3,7 @@
     text-align: center;
     width: 10%;
     padding: 1rem 0rem 1rem 0rem;
-    background-color: rgba(95, 245, 127, 0.212);
+    background-color: rgba(20, 70, 35, 0.8);
     color: floralwhite;
     backdrop-filter: blur(6px);
     border-radius: 2rem 2rem 2rem 2rem;
@@ -13,7 +13,7 @@
     transition: background-color 1s linear;
 }
 .table-container:hover {
-    background-color: rgba(95, 245, 128, 0.651);
+    background-color: rgba(20, 70, 35, 0.651);
     transition: all 1s ease;
 }
 .page {
@@ -21,20 +21,20 @@
     font-size: 2rem;
     margin: 0;
     padding: 1rem;
-    background-color: rgba(95, 245, 127, 0.212);
+    background-color: rgba(20, 70, 35, 0.8);
     border-radius: 2rem 2rem 2rem 2rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .diagram {
     text-align: center;
-    background-color: rgba(95, 245, 127, 0.212);
+    background-color: rgba(20, 70, 35, 0.8);
     border-radius: 2rem 2rem 2rem 2rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 .about {
     text-align: center;
-    background-color: rgba(95, 245, 127, 0.212);
+    background-color: rgba(20, 70, 35, 0.8);
     border-radius: 2rem 2rem 2rem 2rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
@@ -68,7 +68,7 @@
     margin: 0;
     text-align: center;
     padding: 1rem;
-    background-color: rgba(95, 245, 127, 0.212);
+    background-color: rgba(20, 70, 35, 0.8);
     border-radius: 2rem 2rem 2rem 2rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
@@ -78,7 +78,7 @@
     height: auto;
     aspect-ratio: 16 / 9;
     padding: 1rem;
-    background-color: rgba(95, 245, 127, 0.212);
+    background-color: rgba(20, 70, 35, 0.8);
     border-radius: 2rem 2rem 2rem 2rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
@@ -93,7 +93,7 @@ header {
     border-color: rgba(255, 250, 240, 0.26);
     border-width: 1px;
     border-radius: 25px 25px 25px 25px;
-    background-color: rgba(95, 245, 127, 0.212);
+    background-color: rgba(20, 70, 35, 0.8);
     margin: 1rem auto;
     padding: 1rem;
     backdrop-filter: blur(6px);
@@ -114,7 +114,7 @@ body {
 .screencaptures{
     text-align: center;
     padding: 1rem;
-    background-color: rgba(95, 245, 127, 0.212);
+    background-color: rgba(20, 70, 35, 0.8);
     border-radius: 2rem 2rem 2rem 2rem;
     margin-top: 1rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
@@ -152,7 +152,7 @@ body {
     font-size: 1.25rem;
     color: floralwhite;
     text-decoration: none;
-    background-color: rgba(95, 245, 127, 0.212);
+    background-color: rgba(20, 70, 35, 0.8);
     backdrop-filter: blur(6px);
     border-radius: 2rem 2rem 2rem 2rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
@@ -160,13 +160,13 @@ body {
 }
 
 .play-button:hover {
-    background-color: rgba(95, 245, 128, 0.651);
+    background-color: rgba(20, 70, 35, 0.651);
 }
 .team-container {
     text-align: center;
     font-size: 2rem;
     padding: 1rem;
-    background-color: rgba(95, 245, 127, 0.212);
+    background-color: rgba(20, 70, 35, 0.8);
     border-radius: 2rem 2rem 2rem 2rem;
     margin-top: 1rem;
     min-height: 60vh;

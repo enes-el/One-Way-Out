@@ -10,6 +10,9 @@ Play as a student that is about to steal their professor's exam sheet in order t
 Look around in the professor's house to find pieces of the exam sheet. Hurry as the professor is napping
 and could wake up at any time!
 
+# Disclaimer:
+This is a game do not attempt in real life as it could have potiental harm mentally or physically.
+
 # Installation:
 
 1. Unzip folder
