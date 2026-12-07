@@ -388,3 +388,4 @@ action_mode = 0
 text = "Skip"
 
 [connection signal="pressed" from="CanvasLayer/ReturnButton" to="CanvasLayer" method="_on_return_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/AnimationPlayer/SkipButton" to="CanvasLayer" method="_on_skip_button_pressed"]
