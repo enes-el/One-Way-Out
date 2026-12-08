@@ -207,3 +207,8 @@ body {
 .team-info a {
     color: floralwhite;
 }
+
+a:link {color: green; background-color: transparent; text-decoration: none}
+a:visited {color: rgb(150, 252, 150); background-color: transparent; text-decoration: none}
+a:hover {color: rgb(0, 255, 0); background-color: transparent; text-decoration: underline}
+a:active {color: rgb(190, 255, 196); background-color: transparent; text-decoration: underline}
