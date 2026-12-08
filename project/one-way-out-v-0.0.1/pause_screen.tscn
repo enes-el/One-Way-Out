@@ -1,19 +1,21 @@
 [gd_scene format=3 uid="uid://cv4kxk0hficuo"]
 
 [ext_resource type="Texture2D" uid="uid://dugoyy1fe1fsd" path="res://assets/logo/owo_logo_horizontal.png" id="1_rk3l4"]
+[ext_resource type="Texture2D" uid="uid://bmnvbxeetu2ft" path="res://assets/gui/setting_background.png" id="1_un6tb"]
 [ext_resource type="Script" uid="uid://lxuomd8mka4h" path="res://script/pause.gd" id="2_rk3l4"]
 
 [node name="PauseScreen" type="Node2D" unique_id=814522667]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1867507864]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1975777323]
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=65577329]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.3764706, 0.9607843, 0.49803922, 1)
+texture = ExtResource("1_un6tb")
+expand_mode = 1
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=521054155]
 anchors_preset = 5
